@@ -1,0 +1,58 @@
+{
+  "name": "shell-in-yaml",
+  "displayName": "Shell in YAML",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onLanguage:gitlab-ci"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Shell in YAML",
+      "properties": {
+        "shellInYaml.rules": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": ["files", "paths", "language"],
+            "properties": {
+              "files": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Маски файлов относительно папки проекта."
+              },
+              "paths": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Пути в YAML через точку. * обозначает один ключ или индекс."
+              },
+              "language": {
+                "type": "string",
+                "enum": ["bash", "sh"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1",
+    "yaml": "^2.9.1"
+  }
+}
