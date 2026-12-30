@@ -67,15 +67,17 @@ export function sourceMap(node: Scalar.Parsed) {
   return spans;
 }
 
-export function* projectTokens(node: Scalar.Parsed, tokens: ShellToken[]) {
+export function* projectTokens(node: Scalar.Parsed, tokens: ShellToken[], offset = 0) {
   const spans = sourceMap(node);
   let first = 0;
   for (const token of tokens) {
-    while (first < spans.length && spans[first].end <= token.start) first++;
-    for (let i = first; i < spans.length && spans[i].start < token.end; i++) {
+    const tokenStart = offset + token.start;
+    const tokenEnd = offset + token.end;
+    while (first < spans.length && spans[first].end <= tokenStart) first++;
+    for (let i = first; i < spans.length && spans[i].start < tokenEnd; i++) {
       const span = spans[i];
-      const start = span.source + Math.max(0, token.start - span.start);
-      const end = span.source + (token.end >= span.end ? span.length : token.end - span.start);
+      const start = span.source + Math.max(0, tokenStart - span.start);
+      const end = span.source + (tokenEnd >= span.end ? span.length : tokenEnd - span.start);
       yield { start, end, type: token.type };
     }
   }

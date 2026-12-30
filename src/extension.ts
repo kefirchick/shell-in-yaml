@@ -20,26 +20,33 @@ export async function activate(context: vscode.ExtensionContext) {
   const grammar = await loadShell(shell.extensionPath + '/syntaxes/shell-unix-bash.tmLanguage.json');
   if (!grammar) return;
 
-  const selector = ['yaml', 'gitlab-ci'].map(language => ({ language, pattern: '**/*.{yml,yaml}' }));
+  const selector = { pattern: '**/*.{yml,yaml}' };
   const legend = new vscode.SemanticTokensLegend(['function', 'keyword', 'variable', 'string', 'operator', 'comment']);
-  const changed = new vscode.EventEmitter<void>();
-  context.subscriptions.push(changed, vscode.workspace.onDidChangeConfiguration(event => {
-    if (event.affectsConfiguration('shellInYaml.rules')) changed.fire();
-  }));
-  context.subscriptions.push(vscode.languages.registerDocumentSemanticTokensProvider(selector, {
-    onDidChangeSemanticTokens: changed.event,
-    provideDocumentSemanticTokens(document) {
+  const provider: vscode.DocumentRangeSemanticTokensProvider = {
+    provideDocumentRangeSemanticTokens(document, requestedRange) {
+      if (!vscode.languages.match(selector, document)) return;
+
       const builder = new vscode.SemanticTokensBuilder(legend);
       const rules = fileRules(document);
       for (const yaml of parseYaml(document.getText())) {
-        for (const node of scripts(yaml, rules)) {
+        for (const { node, start, end } of scripts(yaml, rules)) {
           if (yaml.errors.some(error => error.pos[0] >= node.range[0] && error.pos[0] <= node.range[1])) continue;
-          for (const token of projectTokens(node, tokenize(grammar, String(node.value)))) {
-            builder.push(range(document, token), token.type);
+          const tokens = tokenize(grammar, String(node.value).slice(start, end));
+          for (const token of projectTokens(node, tokens, start)) {
+            const intersection = range(document, token).intersection(requestedRange);
+            if (intersection && !intersection.isEmpty) builder.push(intersection, token.type);
           }
         }
       }
       return builder.build();
     }
-  }, legend));
+  };
+
+  const register = () => vscode.languages.registerDocumentRangeSemanticTokensProvider('*', provider, legend);
+  let registration = register();
+  context.subscriptions.push(new vscode.Disposable(() => registration.dispose()), vscode.workspace.onDidChangeConfiguration(event => {
+    if (!event.affectsConfiguration('shellInYaml.rules')) return;
+    registration.dispose();
+    registration = register();
+  }));
 }
