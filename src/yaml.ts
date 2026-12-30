@@ -1,8 +1,16 @@
 import { CST, parseAllDocuments, Scalar } from 'yaml';
 import type { ShellToken } from './shell';
 
+const cloudConfigs = new WeakSet<object>();
+
+export function isCloudConfig(document: object) {
+  return cloudConfigs.has(document);
+}
+
 export function parseYaml(text: string) {
-  return parseAllDocuments(text, { keepSourceTokens: true });
+  const documents = parseAllDocuments(text, { keepSourceTokens: true });
+  if (documents.length && /^\uFEFF?#cloud-config(?:\r?\n|$)/.test(text)) cloudConfigs.add(documents[0]);
+  return documents;
 }
 
 export interface Span {

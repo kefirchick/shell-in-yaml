@@ -1,3 +1,5 @@
+import type { Template } from './detection';
+import { intervals } from './templates';
 import { readFile } from 'node:fs/promises';
 import * as oniguruma from 'vscode-oniguruma';
 import { IGrammar, INITIAL, parseRawGrammar, Registry } from 'vscode-textmate';
@@ -33,7 +35,7 @@ export interface ShellToken {
   type: NonNullable<ReturnType<typeof category>>;
 }
 
-export function tokenize(grammar: IGrammar, script: string) {
+function rawTokens(grammar: IGrammar, script: string) {
   const tokens: ShellToken[] = [];
   let state = INITIAL;
   let offset = 0;
@@ -53,4 +55,26 @@ export function tokenize(grammar: IGrammar, script: string) {
     offset += line.length + 1;
   }
   return tokens;
+}
+
+export function tokenize(grammar: IGrammar, script: string, templates?: Set<Template>) {
+  const spans = templates && intervals(script, templates);
+  if (!spans?.length) return rawTokens(grammar, script);
+  // Пробелы сохраняют индексы UTF-16 и не становятся командой перед Jinja-блоком.
+  const chars = script.split('');
+  for (const { start, end } of spans) {
+    for (let i = start; i < end; i++) if (chars[i] !== '\n') chars[i] = ' ';
+  }
+  const result: ShellToken[] = [];
+  let first = 0;
+  for (const token of rawTokens(grammar, chars.join(''))) {
+    let start = token.start;
+    while (first < spans.length && spans[first].end <= start) first++;
+    for (let i = first; i < spans.length && spans[i].start < token.end; i++) {
+      if (start < spans[i].start) result.push({ ...token, start, end: spans[i].start });
+      start = spans[i].end;
+    }
+    if (start < token.end) result.push({ ...token, start });
+  }
+  return result;
 }

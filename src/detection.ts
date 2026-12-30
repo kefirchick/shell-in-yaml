@@ -1,9 +1,12 @@
+import { isCloudConfig } from './yaml';
+import { field, formatAt, isShell, matches } from './formats';
 import { Document, isAlias, isMap, isScalar, isSeq, ParsedNode, Scalar, YAMLSeq } from 'yaml';
 
 const sections = new Set(['before_script', 'script', 'after_script']);
 const globalFields = new Set(['variables', 'stages', 'workflow', 'include', 'image', 'services', 'cache', 'spec']);
 
 function gitlabSection(path: string[]) {
+  if (matches('*.hooks.pre_get_sources_script', path)) return !globalFields.has(path[0]);
   return sections.has(path.at(-1)!) &&
     (path.length === 1 || (path.length === 2 && !globalFields.has(path[0])));
 }
@@ -19,20 +22,14 @@ export interface Rule {
   language: 'bash' | 'sh';
 }
 
-function matches(pattern: string, path: string[]) {
-  const parts = pattern.split('.');
-  return parts.length === path.length && parts.every((part, i) => part === '*' || part === path[i]);
-}
-
-function isShell(command: unknown) {
-  return typeof command === 'string' && /^(?:\/(?:[^\s/]+\/)*)?(?:bash|sh)$/.test(command);
-}
-
 function isInvocation(command: unknown, option: unknown) {
   return isShell(command) && typeof option === 'string' && /^-[abefhiklmnprtuvxBCEHPT]*c$/.test(option);
 }
 
+export type Template = 'github' | 'azure' | 'gitlab' | 'compose' | 'jinja';
+
 interface Script {
+  templates: Set<Template>;
   node: Scalar.Parsed;
   start: number;
   end: number;
@@ -59,96 +56,142 @@ function inlineScript(node: Scalar.Parsed): Script | undefined {
   }
   if (end <= start || end > value.length) return;
   if (quote && (value[end] !== quote || (end + 1 < value.length && !/\s/.test(value[end + 1])))) return;
-  if (shebang(value.slice(start, end)) !== false) return { node, start, end };
+  if (shebang(value.slice(start, end)) !== false) return { node, start, end, templates: new Set<Template>() };
 }
 
-export function scripts(document: Document.Parsed, rules: Rule[] = []) {
-  const result: Script[] = [];
-  const visited = new Set<ParsedNode>();
-  const automatic: ParsedNode[] = [];
-  const inline: Script[] = [];
-  const lists: YAMLSeq.Parsed[] = [];
-  const pairedLists = new Set<ParsedNode>();
+export interface Options {
+  file?: string;
+  excluded?: string[];
+}
 
-  function resolveAlias(node: ParsedNode | null | undefined) {
+type Node = ParsedNode | null | undefined;
+
+export function normalizedPath(file = '') {
+  return file.replaceAll('\\', '/');
+}
+
+export function scripts(document: Document.Parsed, rules: Rule[] = [], options: Options = {}) {
+  const fileName = normalizedPath(options.file);
+  const compose = /(^|\/)(docker-)?compose(\.[^/]+)?\.ya?ml$/.test(fileName);
+  const selected = new Map<ParsedNode, Script>();
+  const parents = new Map<ParsedNode, ParsedNode[]>();
+  const paths = new Map<ParsedNode, string[]>();
+  const pairedLists = new Set<ParsedNode>();
+  const exclusions = options.excluded?.map(pattern => pattern.split('.'));
+  const blocked = (path: string[]) => exclusions?.some(parts => parts.length <= path.length &&
+    parts.every((part, i) => part === '*' || part === path[i]));
+
+  function resolve(node: Node) {
     return isAlias(node) ? node.resolve(document) as ParsedNode | undefined : node;
   }
 
-  function select(node: ParsedNode | null | undefined, language?: Rule['language']) {
-    if (!node || visited.has(node)) return;
-    visited.add(node);
-    if (isAlias(node)) {
-      select(resolveAlias(node), language);
-    } else if (isSeq(node)) {
-      for (const item of node.items) select(item, language);
-    } else if (isScalar(node) && typeof node.value === 'string' && (language || shebang(node.value) !== false)) {
-      result.push({ node, start: 0, end: node.value.length });
-    }
-  }
-
-  function selectArgument([command, option, argument]: ParsedNode[]) {
-    if (!isScalar(command) || !isScalar(option) || !isInvocation(command.value, option.value)) return false;
-    const script = resolveAlias(argument);
-    if (isScalar(script)) automatic.push(script);
-    return true;
-  }
-
-  function collectInline(node: ParsedNode) {
-    if (!isScalar(node)) return;
-    const script = inlineScript(node);
-    if (script) inline.push(script);
-  }
-
-  function walk(node: ParsedNode | null, path: string[], inList = false) {
+  function index(node: Node, path: string[], ancestors: ParsedNode[] = []) {
     if (!node) return;
-    const rule = rules.find(rule => rule.paths.some(pattern => matches(pattern, path)));
-    if (rule) {
-      select(node, rule.language);
-    } else if (gitlabSection(path) || path.at(-1)?.endsWith('.sh') ||
-      (isScalar(node) && typeof node.value === 'string' && shebang(node.value))) {
-      automatic.push(node);
-    }
+    paths.set(node, path);
+    const nodes = [...ancestors, node];
+    parents.set(node, nodes);
     if (isMap(node)) {
-      const command = resolveAlias(node.get('command'));
-      const args = resolveAlias(node.get('args'));
+      const command = resolve(field(node, 'command'));
+      const args = resolve(field(node, 'args'));
       if (isSeq(command) && isSeq(args)) {
         pairedLists.add(command);
         pairedLists.add(args);
-        selectArgument([...command.items, ...args.items]);
       }
-      let shell, run, filePath, content;
       for (const { key, value } of node.items) {
-        if (!isScalar(key)) continue;
-        if (key.value === 'shell') shell = resolveAlias(value);
-        if (key.value === 'run') run = resolveAlias(value);
-        if (key.value === 'path') filePath = resolveAlias(value);
-        if (key.value === 'content') content = resolveAlias(value);
-        walk(value, [...path, String(key.value)]);
-      }
-      if (isScalar(shell) && isShell(shell.value) && isScalar(run) && typeof run.value === 'string') {
-        automatic.push(run);
-      }
-      if (isScalar(filePath) && typeof filePath.value === 'string' && filePath.value.endsWith('.sh') &&
-        isScalar(content) && typeof content.value === 'string') {
-        automatic.push(content);
+        if (isScalar(key)) index(value, [...path, String(key.value)], nodes);
       }
     } else if (isSeq(node)) {
-      lists.push(node);
-      node.items.forEach((item, index) => walk(item, [...path, String(index)], true));
-    } else if (!inList) {
-      collectInline(node);
+      node.items.forEach((item, i) => index(item, [...path, String(i)], nodes));
     }
   }
 
-  walk(document.contents, []);
-  // Назначение списка с якорем может определиться по ссылке ниже в документе.
-  for (const list of lists) {
-    if (pairedLists.has(list) || selectArgument(list.items)) continue;
-    for (const item of list.items) collectInline(item);
+  const active = new Set<ParsedNode>();
+  const expanded = new Map<ParsedNode, Set<string>>();
+  function select(node: Node, use: string[], explicit = false, template?: Template) {
+    if (!node || active.has(node) || blocked(use) || blocked(paths.get(node) ?? [])) return;
+    if (isAlias(node) || isSeq(node)) {
+      // Повторная ссылка на список может отличаться фильтром его дочерних путей.
+      // В остальных случаях достаточно одного обхода даже для вложенных якорей.
+      const filters = exclusions?.filter(parts => parts.length > use.length &&
+        use.every((part, i) => parts[i] === '*' || parts[i] === part));
+      const key = JSON.stringify([explicit, template, compose && use[0] === 'services',
+        filters?.map(parts => parts.slice(use.length))]);
+      const seen = expanded.get(node) ?? new Set<string>();
+      if (seen.has(key)) return;
+      seen.add(key);
+      expanded.set(node, seen);
+      active.add(node);
+      if (isAlias(node)) select(resolve(node), use, explicit, template);
+      else node.items.forEach((item, i) => select(item, [...use, String(i)], explicit, template));
+      active.delete(node);
+    } else if (isScalar(node) && typeof node.value === 'string' && (explicit || shebang(node.value) !== false)) {
+      const templates = selected.get(node)?.templates ?? new Set<Template>();
+      if (template) templates.add(template);
+      if (compose && use[0] === 'services') templates.add('compose');
+      selected.set(node, { node, start: 0, end: node.value.length, templates });
+    }
   }
-  for (const node of automatic) select(node);
-  for (const script of inline) {
-    if (!visited.has(script.node)) result.push(script);
+
+  function argument(command: YAMLSeq.Parsed, path: string[], args?: YAMLSeq.Parsed, env = false) {
+    const at = (i: number) => i < command.items.length ? command.items[i] : args?.items[i - command.items.length];
+    let offset = 0;
+    if (env) {
+      const executable = at(0);
+      if (!isScalar(executable) || executable.value !== '/usr/bin/env') return false;
+      offset++;
+      for (;;) {
+        const item = at(offset);
+        if (!isScalar(item) || typeof item.value !== 'string' || !/^[A-Za-z_][A-Za-z0-9_]*=/.test(item.value)) break;
+        offset++;
+      }
+    }
+    const first = at(offset), option = at(offset + 1);
+    if (!isScalar(first) || !isScalar(option) || !isInvocation(first.value, option.value)) return false;
+    const index = offset + 2;
+    const inArgs = index >= command.items.length;
+    const use = args || env ? [...path, inArgs ? 'args' : 'command'] : path;
+    if (isScalar(resolve(at(index)))) select(at(index), [...use, String(inArgs ? index - command.items.length : index)]);
+    return true;
   }
-  return result;
+
+  function inline(node: Node) {
+    if (!isScalar(node) || selected.has(node) || blocked(paths.get(node) ?? [])) return;
+    const script = inlineScript(node);
+    if (!script) return;
+    if (compose && paths.get(node)?.[0] === 'services') script.templates.add('compose');
+    selected.set(node, script);
+  }
+
+  index(document.contents, []);
+  const listItems = new Set<ParsedNode>();
+  for (const [node, path] of paths) {
+    if (isCloudConfig(document) && path.length === 2 && ['bootcmd', 'runcmd'].includes(path[0]) &&
+      isSeq(parents.get(node)![1]) && isScalar(resolve(node))) select(node, path);
+    const format = formatAt(fileName, path, parents.get(node)!, resolve);
+    if (format && format !== 'pod' && isScalar(resolve(node))) select(node, path, false, format === 'command' ? undefined : format);
+    if (rules.some(rule => rule.paths.some(pattern => matches(pattern, path)))) select(node, path, true);
+    if (gitlabSection(path)) select(node, path, false, 'gitlab');
+    if (path.at(-1)?.endsWith('.sh') ||
+      (isScalar(node) && typeof node.value === 'string' && shebang(node.value))) select(node, path);
+    if (isMap(node)) {
+      const command = resolve(field(node, 'command'));
+      const args = resolve(field(node, 'args'));
+      if (isSeq(command)) {
+        const list = isSeq(args) ? args : undefined;
+        if (list) argument(command, path, list);
+        if (formatAt(fileName, [...path, 'command'], [...parents.get(node)!, command], resolve) === 'pod' &&
+          argument(command, path, list, true)) pairedLists.add(command);
+      }
+      const shell = resolve(field(node, 'shell'));
+      const file = resolve(field(node, 'path'));
+      const run = field(node, 'run'), content = field(node, 'content');
+      if (isScalar(shell) && isShell(shell.value) && isScalar(resolve(run))) select(run, [...path, 'run']);
+      if (isScalar(file) && typeof file.value === 'string' && file.value.endsWith('.sh') &&
+        isScalar(resolve(content))) select(content, [...path, 'content']);
+    } else if (isSeq(node)) {
+      for (const item of node.items) if (item) listItems.add(item);
+      if (!pairedLists.has(node) && !argument(node, path)) node.items.forEach(inline);
+    } else if (!listItems.has(node)) inline(node);
+  }
+  return [...selected.values()];
 }

@@ -7,6 +7,7 @@ context: |
 
   Перед планированием изменений прочитай openspec/roadmap.md.
   Учитывай концепцию проекта и соответствующий этап дорожной карты.
+skillsScope: project
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.

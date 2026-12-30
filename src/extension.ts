@@ -1,18 +1,11 @@
 import * as vscode from 'vscode';
-import { Rule, scripts } from './detection';
-import { loadShell, ShellToken, tokenize } from './shell';
-import { parseYaml, projectTokens } from './yaml';
+import { excludedPaths } from './exclusions';
+import { Rule } from './detection';
+import { loadShell, ShellToken } from './shell';
+import { rangeTokens } from './highlighting';
 
 function range(document: vscode.TextDocument, token: ShellToken) {
   return new vscode.Range(document.positionAt(token.start), document.positionAt(token.end));
-}
-
-function fileRules(document: vscode.TextDocument) {
-  const folder = vscode.workspace.getWorkspaceFolder(document.uri);
-  if (!folder) return [];
-  const rules = vscode.workspace.getConfiguration('shellInYaml', document).get<Rule[]>('rules', []);
-  return rules.filter(rule => rule.files.some(mask =>
-    vscode.languages.match({ pattern: new vscode.RelativePattern(folder, mask) }, document) > 0));
 }
 
 export async function activate(context: vscode.ExtensionContext) {
@@ -23,21 +16,22 @@ export async function activate(context: vscode.ExtensionContext) {
   const selector = { pattern: '**/*.{yml,yaml}' };
   const legend = new vscode.SemanticTokensLegend(['function', 'keyword', 'variable', 'string', 'operator', 'comment']);
   const provider: vscode.DocumentRangeSemanticTokensProvider = {
-    provideDocumentRangeSemanticTokens(document, requestedRange) {
+    provideDocumentRangeSemanticTokens(document, requestedRange, cancellation) {
       if (!vscode.languages.match(selector, document)) return;
 
       const builder = new vscode.SemanticTokensBuilder(legend);
-      const rules = fileRules(document);
-      for (const yaml of parseYaml(document.getText())) {
-        for (const { node, start, end } of scripts(yaml, rules)) {
-          if (yaml.errors.some(error => error.pos[0] >= node.range[0] && error.pos[0] <= node.range[1])) continue;
-          const tokens = tokenize(grammar, String(node.value).slice(start, end));
-          for (const token of projectTokens(node, tokens, start)) {
-            const intersection = range(document, token).intersection(requestedRange);
-            if (intersection && !intersection.isEmpty) builder.push(intersection, token.type);
-          }
-        }
-      }
+      const config = vscode.workspace.getConfiguration('shellInYaml', document);
+      const folder = vscode.workspace.getWorkspaceFolder(document.uri);
+      const match = (mask: string) => !!folder &&
+        vscode.languages.match({ pattern: new vscode.RelativePattern(folder, mask) }, document) > 0;
+      const excluded = excludedPaths(config.get('exclusions'), document.languageId, match);
+      if (!excluded) return builder.build();
+      const rules = config.get<Rule[]>('rules', []).filter(rule => rule.files.some(match));
+      const version = document.version;
+      const cancelled = () => cancellation.isCancellationRequested || document.version !== version;
+      const tokens = rangeTokens(grammar, document.getText(), rules, { excluded, file: document.uri.path },
+        document.offsetAt(requestedRange.start), document.offsetAt(requestedRange.end), cancelled);
+      for (const token of tokens) builder.push(range(document, token), token.type);
       return builder.build();
     }
   };
@@ -45,7 +39,7 @@ export async function activate(context: vscode.ExtensionContext) {
   const register = () => vscode.languages.registerDocumentRangeSemanticTokensProvider('*', provider, legend);
   let registration = register();
   context.subscriptions.push(new vscode.Disposable(() => registration.dispose()), vscode.workspace.onDidChangeConfiguration(event => {
-    if (!event.affectsConfiguration('shellInYaml.rules')) return;
+    if (!event.affectsConfiguration('shellInYaml')) return;
     registration.dispose();
     registration = register();
   }));

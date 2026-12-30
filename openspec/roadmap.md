@@ -20,24 +20,37 @@ Shell in YAML автоматически подсвечивает встроен
 
 | Этап | Содержание | Статус |
 | --- | --- | --- |
-| 0 | MVP. GitLab CI, локальные якоря, shebang, ключи `.sh`, пользовательские правила и подсветка в исходных позициях YAML | Завершён |
-| 1.1 | Явные вызовы `sh` и `bash` в списках, паре `command` и `args` и строках запуска (`detect-shell-invocations`) | Завершён |
-| До 1.2 | Автотесты распознавания скриптов, типов токенов и их позиций в исходном YAML (`add-automated-tests`) | Завершён |
-| 1.2 | Определение языка скрипта `run` по соседнему полю `shell` (`detect-run-by-shell`) | Завершён |
-| 1.3 | Определение скрипта в `content` по соседнему полю `path` с окончанием `.sh` (`detect-content-by-path`) | Завершён |
-| 2.1 | Подсветка скриптов в файлах `.yml` и `.yaml` независимо от языкового режима VS Code (`support-all-yaml-language-modes`) | Завершён |
-| 2.2 | Совместимость с другими расширениями VS Code. При конфликте сохранять существующую подсветку документа, даже если подсветка shell недоступна | Запланирован |
-| 2.3 | Пользовательские исключения для отдельных полей, файлов и языковых режимов | Запланирован |
-| 3 | GitHub Actions, Docker Compose, Kubernetes, Ansible, расширение поддержки GitLab CI и Azure Pipelines | Запланирован |
-| 4 | Совместная подсветка shell и шаблонных выражений GitHub Actions, GitLab CI, Jinja2, Azure Pipelines и Docker Compose | Запланирован |
-| 5 | CircleCI, Bitbucket Pipelines, Taskfile, cloud-init, Argo Workflows, Tekton, AWS CodeBuild, Drone CI и Buildkite. Отдельно исследовать Helm | Запланирован |
-| 6 | Подготовка к публикации в Marketplace. Проверить производительность, редактирование незавершённого YAML, темы и ложные срабатывания. Описать поддерживаемые сценарии | Запланирован |
+| [0](changes/archive/2026-12-29-add-shell-in-yaml-mvp/proposal.md) | MVP. GitLab CI, локальные якоря, shebang, ключи `.sh`, пользовательские правила и подсветка в исходных позициях YAML | Завершён |
+| 1.1 | Явные вызовы `sh` и `bash` в списках, паре `command` и `args` и строках запуска ([`detect-shell-invocations`](changes/archive/2026-12-30-detect-shell-invocations/proposal.md)) | Завершён |
+| До 1.2 | Автотесты распознавания скриптов, типов токенов и их позиций в исходном YAML ([`add-automated-tests`](changes/archive/2026-12-30-add-automated-tests/proposal.md)) | Завершён |
+| 1.2 | Определение языка скрипта `run` по соседнему полю `shell` ([`detect-run-by-shell`](changes/archive/2026-12-30-detect-run-by-shell/proposal.md)) | Завершён |
+| 1.3 | Определение скрипта в `content` по соседнему полю `path` с окончанием `.sh` ([`detect-content-by-path`](changes/archive/2026-12-30-detect-content-by-path/proposal.md)) | Завершён |
+| 2.1 | Подсветка скриптов в файлах `.yml` и `.yaml` независимо от языкового режима VS Code ([`support-all-yaml-language-modes`](changes/archive/2026-12-30-support-all-yaml-language-modes/proposal.md)) | Завершён |
+| [2.2](changes/archive/2026-12-30-preserve-existing-semantic-highlighting/proposal.md) | Сохранение подсветки других расширений VS Code при конфликте поставщиков | Завершён |
+| [2.3](changes/add-highlighting-exclusions/proposal.md) | Исключения для полей, файлов и языковых режимов | Проверен |
+| [3.1](changes/detect-ci-steps/proposal.md) | Шаги GitHub Actions и Azure Pipelines, хуки GitLab CI | Проверен |
+| [3.2](changes/detect-infrastructure-scripts/proposal.md) | Проверки Docker Compose, команды Kubernetes и модули Ansible | Проверен |
+| [4](changes/preserve-template-expressions/proposal.md) | Совместная подсветка shell и выражений GitHub Actions, GitLab CI, Jinja2, Azure Pipelines и Docker Compose | Проверен |
+| [5.1](changes/detect-pipeline-commands/proposal.md) | CircleCI, Bitbucket Pipelines, AWS CodeBuild, Drone CI и Buildkite | Проверен |
+| [5.2](changes/detect-task-and-container-scripts/proposal.md) | Taskfile, cloud-init, Argo Workflows и Tekton | Проверен |
+| [5.3](changes/assess-helm-support/proposal.md) | Исследование Helm и критерии допуска отдельных сценариев | Проверен |
+| [6.1](changes/verify-editor-resilience/proposal.md) | Производительность, незавершённый YAML, темы, совместимость и ложные срабатывания | Проверен |
+| [6.2](changes/prepare-marketplace-package/proposal.md) | Руководство по поддерживаемым сценариям и проверка пакета VSIX перед публикацией в Marketplace | Проверен |
 
 ## Как продолжить работу
 
-Следующий шаг — этап 2.2. Проверить совместимость с другими расширениями VS Code и сохранить их подсветку при конфликтах.
-Для каждого нового правила распознавания добавлять автотесты вместе с реализацией.
+Задачи этапов 2.3–6.2 выполнены и проверены. Следующий шаг — проверить изменения
+OpenSpec перед синхронизацией требований и архивированием в порядке таблицы.
+Статус «Проверен» означает, что изменение остаётся открытым до архивирования.
 
-Этап можно разделить на несколько изменений OpenSpec. Перед планированием сверить
-его с действующими требованиями в `openspec/specs/` и открытыми изменениями
-из `openspec list`. После архивирования обновить статус этапа и следующий шаг.
+- [Руководство и примеры](../README.md)
+- [Результаты исследования Helm](../docs/helm-assessment.md)
+- [Протокол испытаний и ограничения выпуска](../docs/release-checks.md)
+
+Локальный VSIX проверен. Публикация в Marketplace ожидает подтверждения данных
+издателя, репозитория и лицензии. Поддержка Helm требует отдельного решения.
+
+Перед началом каждого этапа сверить его с действующими требованиями в `openspec/specs/`
+и открытыми изменениями из `openspec list`. Для каждого нового правила добавлять
+автотесты распознавания и исходных позиций вместе с реализацией.
+После архивирования обновить ссылку, статус этапа и следующий шаг.

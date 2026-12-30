@@ -1,6 +1,7 @@
 {
   "name": "shell-in-yaml",
   "displayName": "Shell in YAML",
+  "description": "Подсветка встроенных скриптов Bash и sh в YAML с сохранением языкового режима документа.",
   "version": "0.1.0",
   "engines": {
     "vscode": "^1.90.0"
@@ -13,26 +14,93 @@
     "configuration": {
       "title": "Shell in YAML",
       "properties": {
+        "shellInYaml.exclusions": {
+          "type": "array",
+          "default": [],
+          "description": "Исключения имеют приоритет над всеми правилами. Внутри объекта должны совпасть все заданные условия.",
+          "examples": [
+            [
+              {
+                "files": [
+                  "ci/*.yaml"
+                ],
+                "paths": [
+                  "*.script"
+                ]
+              },
+              {
+                "languageIds": [
+                  "plaintext"
+                ]
+              }
+            ]
+          ],
+          "items": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "files": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Маски относительно папки проекта, например vendor/**."
+              },
+              "languageIds": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Идентификаторы языковых режимов VS Code, например plaintext."
+              },
+              "paths": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Пути к исключаемым поддеревьям YAML. * означает один ключ или индекс."
+              }
+            }
+          }
+        },
         "shellInYaml.rules": {
           "type": "array",
           "default": [],
           "items": {
             "type": "object",
-            "required": ["files", "paths", "language"],
+            "required": [
+              "files",
+              "paths",
+              "language"
+            ],
             "properties": {
               "files": {
                 "type": "array",
-                "items": { "type": "string" },
+                "items": {
+                  "type": "string"
+                },
                 "description": "Маски файлов относительно папки проекта."
               },
               "paths": {
                 "type": "array",
-                "items": { "type": "string" },
+                "items": {
+                  "type": "string"
+                },
                 "description": "Пути в YAML через точку. * обозначает один ключ или индекс."
               },
               "language": {
                 "type": "string",
-                "enum": ["bash", "sh"]
+                "enum": [
+                  "bash",
+                  "sh"
+                ]
               }
             }
           }
@@ -48,6 +116,7 @@
   "devDependencies": {
     "@types/node": "^20.0.0",
     "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "4.1.1",
     "typescript": "~5.9.3"
   },
   "dependencies": {

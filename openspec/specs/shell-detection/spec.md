@@ -202,3 +202,172 @@
 - **WHEN** при `path: start.sh` значение `content` равно `sh -c 'echo ok'`
 - **THEN** расширение выбирает всю строку один раз
 - **AND** после замены пути на `start.txt` скриптом остаётся только аргумент `echo ok`
+
+### Requirement: Шаги GitHub Actions
+Расширение SHALL в `.github/workflows/*.{yml,yaml}` выбирать строку `jobs.*.steps.*.run` по первому заданному `shell` шага, `defaults.run.shell` задания или workflow. Допустимы точные bash, sh и абсолютные пути к ним. При отсутствии всех трёх достаточно строкового `runs-on` задания вида `ubuntu-latest` или `ubuntu-NN.NN`.
+
+#### Scenario: Наследование
+- **WHEN** у workflow задан `pwsh`, у задания по умолчанию `bash`, в шаге `run: echo $TAG`
+- **THEN** выбрана вся команда, локальный `shell: python` снимает выбор
+
+#### Scenario: Платформа
+- **WHEN** шаг без настроек shell запускается на `ubuntu-24.04`
+- **THEN** команда выбрана, замена на `windows-latest` или выражение матрицы убирает выбор
+
+#### Scenario: Неизвестная оболочка
+- **WHEN** при `ubuntu-latest` задан динамический `defaults.run.shell`
+- **THEN** новое правило пропускает шаг
+
+### Requirement: Хуки GitLab CI
+Расширение SHALL выбирать строки и вложенные списки `hooks.pre_get_sources_script` у заданий, скрытых шаблонов и `default` на верхнем уровне по тем же ограничениям имён, что для `before_script`.
+
+#### Scenario: Подготовка исходников
+- **WHEN** `.base.hooks.pre_get_sources_script` и `default.hooks.pre_get_sources_script` ссылаются на список с `echo $TAG`
+- **THEN** команда выбрана один раз в определении
+
+#### Scenario: Переменные
+- **WHEN** такое поле находится внутри `variables.hooks`
+- **THEN** поле пропущено
+
+### Requirement: Шаги Bash Azure Pipelines
+Расширение SHALL в файлах `azure-pipelines*.yml` и `azure-pipelines*.yaml` выбирать строку `bash` шага или `inputs.script` при `task: Bash@3` и `inputs.targetType: inline` в `steps` корня, `jobs.*` или `stages.*.jobs.*`.
+
+#### Scenario: Два вида шага
+- **WHEN** в `steps` есть `bash: echo $A` и встроенный скрипт `echo $B` задачи Bash@3
+- **THEN** выбраны обе команды
+
+#### Scenario: Файловая задача
+- **WHEN** у Bash@3 указан `targetType: filePath` или шаг содержит только `pwsh`
+- **THEN** ни путь, ни код PowerShell не выбраны
+
+### Requirement: Проверки Docker Compose
+Расширение SHALL в `compose` и `docker-compose` с расширением YAML и необязательным суффиксом `.имя` выбирать `services.*.healthcheck.test` как целую строку или второй элемент пары `[CMD-SHELL, строка]`.
+
+#### Scenario: Проверка сервиса
+- **WHEN** в `compose.dev.yaml` заданы `test: echo $TAG` и у другого сервиса `test: [CMD-SHELL, echo $OK]`
+- **THEN** выбраны обе команды без маркера
+
+#### Scenario: Прямой запуск
+- **WHEN** заданы `[CMD, echo, $TAG]`, `[NONE]` или `command: echo $TAG`
+- **THEN** нового выбора нет
+
+### Requirement: Запуск через env в Kubernetes
+Расширение SHALL для `apiVersion: v1`, `kind: Pod` в `spec.containers.*` и `spec.initContainers.*` объединять списки `command` и необязательный `args`, пропускать начальный `/usr/bin/env` и следующие присваивания `ИМЯ=значение` с именами `[A-Za-z_][A-Za-z0-9_]*`, затем применять правило вызова sh или bash с опцией запуска.
+
+#### Scenario: Разделённая команда
+- **WHEN** у Pod заданы `command: [/usr/bin/env, MODE=test, bash]` и `args: [-ec, echo $MODE, worker]`
+- **THEN** выбран только `echo $MODE`
+
+#### Scenario: Неизвестный префикс
+- **WHEN** перед `bash` стоит `env` с опцией `-S` либо такой же список с `/usr/bin/env` находится в `metadata`
+- **THEN** префикс не снимается и аргумент не выбирается
+
+### Requirement: Модуль shell Ansible
+Расширение SHALL в корневом списке задач и в `tasks`, `pre_tasks`, `post_tasks`, `handlers` элементов списка playbook выбирать строку `ansible.builtin.shell` или её поле `cmd`. Для короткого `shell` требуется секция playbook с `hosts` либо путь `**/tasks/*.yml` или `.yaml`. Если задан `args.executable` или `executable` модуля, каждый заданный интерпретатор должен быть sh или bash по точному имени или абсолютному пути.
+
+#### Scenario: Модуль задачи
+- **WHEN** в playbook с `hosts: all` шаги `tasks` содержат `shell: echo $TAG` и `ansible.builtin.shell: {cmd: echo $B}`
+- **THEN** выбраны обе команды
+
+#### Scenario: Другой модуль
+- **WHEN** задача использует `command: echo $TAG` или у `shell` указан `args.executable: /bin/fish`
+- **THEN** команда не выбрана
+
+### Requirement: CircleCI
+Расширение SHALL в `.circleci/config.yml` или `.yaml` у заданий `jobs.*` с `docker` выбирать строковые `steps.*.run` и `steps.*.run.command`, если `run.shell` отсутствует или равен sh, bash либо абсолютному пути к ним.
+
+#### Scenario: Команды CircleCI
+- **WHEN** в `steps` есть `run: echo $A` и `run: {name: test, command: echo $B}`
+- **THEN** выбраны обе команды без имени шага
+
+#### Scenario: Границы правила CircleCI
+- **WHEN** у `run.command` задан `shell: pwsh` или такой же шаг находится в `notes.yaml`
+- **THEN** новое правило не выбирает эти значения
+
+### Requirement: Bitbucket Pipelines
+Расширение SHALL в `bitbucket-pipelines.yml` и `.yaml` выбирать строки списков `script` и `after-script` в `step` под `pipelines` и `definitions.steps`, включая шаги внутри `parallel` и `stage`.
+
+#### Scenario: Команды Bitbucket Pipelines
+- **WHEN** у шага `pipelines.default` в `script` есть `echo $TAG` и объект `pipe`, а в `after-script` есть `echo $END`
+- **THEN** выбраны две строки без параметров `pipe`
+
+#### Scenario: Границы правила Bitbucket Pipelines
+- **WHEN** команды записаны в `step.name` или `pipe.variables`
+- **THEN** новое правило не выбирает эти значения
+
+### Requirement: AWS CodeBuild
+Расширение SHALL в `buildspec.yml` или `.yaml` выбирать строки из списков `commands` и `finally` фаз `install`, `pre_build`, `build`, `post_build` под `phases`, если `env.shell` отсутствует или задан как `bash`, `sh` или `/bin/sh`.
+
+#### Scenario: Команды AWS CodeBuild
+- **WHEN** в фазе `build` команды `echo $A` и `echo $B` разнесены между двумя списками
+- **THEN** выбраны обе строки
+
+#### Scenario: Границы правила AWS CodeBuild
+- **WHEN** указан `env.shell: powershell.exe` или список находится в `artifacts`
+- **THEN** новое правило не выбирает эти значения
+
+### Requirement: Drone CI
+Расширение SHALL для `kind: pipeline` с `type: docker` в `.drone.yml` или `.yaml` выбирать строки списка `steps.*.commands`, если `platform.os` отсутствует или равен `linux`.
+
+#### Scenario: Команды Drone CI
+- **WHEN** два шага Linux содержат `echo $A` и `echo $B`
+- **THEN** выбраны обе команды
+
+#### Scenario: Границы правила Drone CI
+- **WHEN** указан `platform.os: windows` либо `commands` находится в `settings`
+- **THEN** новое правило не выбирает эти значения
+
+### Requirement: Buildkite
+Расширение SHALL в `.buildkite/pipeline.yml` и `.yaml` выбирать строку или список строк `command` и `commands` в элементах `steps` и их группах `steps.*.steps`, если у шага не задан `plugins` и нет явного указания `agents.os` вне `linux` и `darwin`.
+
+#### Scenario: Команды Buildkite
+- **WHEN** у обычного шага `command: echo $A`, у сгруппированного `commands: [echo $B]`
+- **THEN** выбраны обе команды
+
+#### Scenario: Границы правила Buildkite
+- **WHEN** текст находится в `label` или команда относится к шагу с `plugins`
+- **THEN** новое правило не выбирает эти значения
+
+### Requirement: Taskfile
+Расширение SHALL в `Taskfile.yml`, `Taskfile.yaml` и вариантах `Taskfile.dist` с теми же расширениями при `version: '3'` или `version: 3` выбирать строку `tasks.*`, строки `tasks.*.cmds.*` и строковое поле `cmd` этих элементов.
+
+#### Scenario: Команды Taskfile
+- **WHEN** список `cmds` содержит `echo $A`, объект `{cmd: echo $B}` и `{task: other}`
+- **THEN** подсвечены обе команды, имя другой задачи пропущено
+
+#### Scenario: Границы правила Taskfile
+- **WHEN** `echo $TAG` находится в `desc`, `vars` или в `cmds` файла `data.yml`
+- **THEN** новое правило не выбирает эти значения
+
+### Requirement: cloud-init
+Расширение SHALL в YAML с первой строкой `#cloud-config` выбирать только строковые элементы корневых списков `bootcmd` и `runcmd`. Для вложенных списков сохраняется общее правило явного вызова.
+
+#### Scenario: Команды cloud-init
+- **WHEN** в `runcmd` записаны `echo $A` и `[sh, -c, echo $B]`
+- **THEN** выбраны первая строка и только аргумент `echo $B`
+
+#### Scenario: Границы правила cloud-init
+- **WHEN** есть вложенный `[echo, $A]` либо строка `bootcmd` в документе без заголовка
+- **THEN** новое правило не выбирает эти значения
+
+### Requirement: Argo Workflows
+Расширение SHALL в группе `argoproj.io/` для `Workflow`, `WorkflowTemplate` и `ClusterWorkflowTemplate` выбирать строку `spec.templates.*.script.source` при одноэлементном `script.command` с sh, bash или абсолютным путём к ним.
+
+#### Scenario: Команды Argo Workflows
+- **WHEN** у шаблона `command: [/bin/bash]` и `source: echo $TAG`
+- **THEN** выбран только `source`
+
+#### Scenario: Границы правила Argo Workflows
+- **WHEN** указан `[python]` или одноимённое поле находится в `inputs`
+- **THEN** новое правило не выбирает эти значения
+
+### Requirement: Tekton
+Расширение SHALL для `apiVersion` из группы `tekton.dev/` и `kind: Task` выбирать строки `spec.steps.*.script` без `command` и без shebang другого интерпретатора. Для `kind: Pipeline` применять то же правило к `spec.tasks.*.taskSpec.steps`.
+
+#### Scenario: Команды Tekton
+- **WHEN** шаг Task и встроенный шаг Pipeline содержат `script: echo $TAG`
+- **THEN** подсвечены обе строки
+
+#### Scenario: Границы правила Tekton
+- **WHEN** блок начинается с `#!/usr/bin/python` либо задан `command: [pwsh]`
+- **THEN** новое правило не выбирает эти значения
