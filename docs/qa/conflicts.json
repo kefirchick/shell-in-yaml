@@ -1,0 +1,93 @@
+{
+  "version": "1.151.1",
+  "cases": [
+    {
+      "order": "shell-first",
+      "kind": "full",
+      "themes": [
+        {
+          "name": "Default Light+",
+          "kind": 1,
+          "passed": true
+        },
+        {
+          "name": "Default Dark+",
+          "kind": 2,
+          "passed": true
+        },
+        {
+          "name": "Default High Contrast",
+          "kind": 3,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "order": "shell-first",
+      "kind": "range",
+      "themes": [
+        {
+          "name": "Default Light+",
+          "kind": 1,
+          "passed": true
+        },
+        {
+          "name": "Default Dark+",
+          "kind": 2,
+          "passed": true
+        },
+        {
+          "name": "Default High Contrast",
+          "kind": 3,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "order": "other-first",
+      "kind": "full",
+      "themes": [
+        {
+          "name": "Default Light+",
+          "kind": 1,
+          "passed": true
+        },
+        {
+          "name": "Default Dark+",
+          "kind": 2,
+          "passed": true
+        },
+        {
+          "name": "Default High Contrast",
+          "kind": 3,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "order": "other-first",
+      "kind": "range",
+      "themes": [
+        {
+          "name": "Default Light+",
+          "kind": 1,
+          "passed": true
+        },
+        {
+          "name": "Default Dark+",
+          "kind": 2,
+          "passed": true
+        },
+        {
+          "name": "Default High Contrast",
+          "kind": 3,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

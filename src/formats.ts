@@ -10,9 +10,22 @@ export function isShell(command: unknown) {
   return typeof command === 'string' && /^(?:\/(?:[^\s/]+\/)*)?(?:bash|sh)$/.test(command);
 }
 
+function isGithubShell(command: unknown) {
+  if (isShell(command)) return true;
+  const match = typeof command === 'string' && /^(\S+)[ \t]+-eo[ \t]+pipefail[ \t]+\{0\}$/.exec(command);
+  return !!match && isShell(match[1]) && /(?:^|\/)bash$/.test(match[1]);
+}
+
 export function matches(pattern: string, path: string[]) {
-  const parts = pattern.split('.');
-  return parts.length === path.length && parts.every((part, i) => part === '*' || part === path[i]);
+  let start = 0;
+  for (let i = 0; i < path.length; i++) {
+    const end = pattern.indexOf('.', start);
+    const part = pattern.slice(start, end < 0 ? undefined : end);
+    if (part !== '*' && part !== path[i]) return false;
+    if (end < 0) return i === path.length - 1;
+    start = end + 1;
+  }
+  return false;
 }
 
 export function formatAt(file: string, path: string[], nodes: ParsedNode[], resolve: (node: Node) => Node) {
@@ -33,7 +46,8 @@ export function formatAt(file: string, path: string[], nodes: ParsedNode[], reso
     const job = nodes[2];
     const shell = get(parent, 'shell') ?? get(job, 'defaults', 'run', 'shell') ?? get(root, 'defaults', 'run', 'shell');
     const runner = value(job, 'runs-on');
-    if (shell ? isShell(value(shell)) : typeof runner === 'string' && /^ubuntu-(latest|\d\d\.\d\d)$/.test(runner)) {
+    if (shell ? isGithubShell(value(shell)) : typeof runner === 'string' &&
+      /^(?:ubuntu-(?:latest|\d\d\.\d\d)|ubuntu-(?:22\.04|24\.04)-arm)$/.test(runner)) {
       return 'github';
     }
   }
@@ -109,7 +123,9 @@ export function formatAt(file: string, path: string[], nodes: ParsedNode[], reso
     String(value(root, 'apiVersion')).startsWith('argoproj.io/') &&
     ['Workflow', 'WorkflowTemplate', 'ClusterWorkflowTemplate'].includes(String(value(root, 'kind')))) {
     const command = get(parent, 'command');
-    if (isSeq(command) && command.items.length === 1 && isShell(value(command.items[0]))) return 'command';
+    if (isSeq(command) && isShell(value(command.items[0])) &&
+      (command.items.length === 1 || command.items.length === 2 &&
+        ['-c', '-ec', '-lc'].includes(String(value(command.items[1]))))) return 'command';
   }
 
   if (isSeq(nodes.at(-3)) && !field(parent, 'command') && String(value(root, 'apiVersion')).startsWith('tekton.dev/')) {

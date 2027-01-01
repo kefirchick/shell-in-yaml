@@ -27,28 +27,32 @@ Shell in YAML автоматически подсвечивает встроен
 | 1.3 | Определение скрипта в `content` по соседнему полю `path` с окончанием `.sh` ([`detect-content-by-path`](changes/archive/2026-12-30-detect-content-by-path/proposal.md)) | Завершён |
 | 2.1 | Подсветка скриптов в файлах `.yml` и `.yaml` независимо от языкового режима VS Code ([`support-all-yaml-language-modes`](changes/archive/2026-12-30-support-all-yaml-language-modes/proposal.md)) | Завершён |
 | [2.2](changes/archive/2026-12-30-preserve-existing-semantic-highlighting/proposal.md) | Сохранение подсветки других расширений VS Code при конфликте поставщиков | Завершён |
-| [2.3](changes/add-highlighting-exclusions/proposal.md) | Исключения для полей, файлов и языковых режимов | Проверен |
-| [3.1](changes/detect-ci-steps/proposal.md) | Шаги GitHub Actions и Azure Pipelines, хуки GitLab CI | Проверен |
-| [3.2](changes/detect-infrastructure-scripts/proposal.md) | Проверки Docker Compose, команды Kubernetes и модули Ansible | Проверен |
-| [4](changes/preserve-template-expressions/proposal.md) | Совместная подсветка shell и выражений GitHub Actions, GitLab CI, Jinja2, Azure Pipelines и Docker Compose | Проверен |
-| [5.1](changes/detect-pipeline-commands/proposal.md) | CircleCI, Bitbucket Pipelines, AWS CodeBuild, Drone CI и Buildkite | Проверен |
-| [5.2](changes/detect-task-and-container-scripts/proposal.md) | Taskfile, cloud-init, Argo Workflows и Tekton | Проверен |
-| [5.3](changes/assess-helm-support/proposal.md) | Исследование Helm и критерии допуска отдельных сценариев | Проверен |
-| [6.1](changes/verify-editor-resilience/proposal.md) | Производительность, незавершённый YAML, темы, совместимость и ложные срабатывания | Проверен |
+| [2.3](changes/archive/2026-12-30-add-highlighting-exclusions/proposal.md) | Исключения для полей, файлов и языковых режимов | Завершён |
+| [3.1](changes/archive/2026-12-30-detect-ci-steps/proposal.md) | Шаги GitHub Actions и Azure Pipelines, хуки GitLab CI | Завершён |
+| [3.2](changes/archive/2026-12-30-detect-infrastructure-scripts/proposal.md) | Проверки Docker Compose, команды Kubernetes и модули Ansible | Завершён |
+| [4](changes/archive/2026-12-30-preserve-template-expressions/proposal.md) | Совместная подсветка shell и выражений GitHub Actions, GitLab CI, Jinja2, Azure Pipelines и Docker Compose | Завершён |
+| [5.1](changes/archive/2026-12-30-detect-pipeline-commands/proposal.md) | CircleCI, Bitbucket Pipelines, AWS CodeBuild, Drone CI и Buildkite | Завершён |
+| [5.2](changes/archive/2026-12-30-detect-task-and-container-scripts/proposal.md) | Taskfile, cloud-init, Argo Workflows и Tekton | Завершён |
+| [5.3](changes/archive/2026-12-30-assess-helm-support/proposal.md) | Исследование Helm и критерии допуска отдельных сценариев | Завершён |
+| [6.1](changes/archive/2026-12-30-verify-editor-resilience/proposal.md) | Производительность, незавершённый YAML, темы, совместимость и ложные срабатывания | Завершён |
 | [6.2](changes/prepare-marketplace-package/proposal.md) | Руководство по поддерживаемым сценариям и проверка пакета VSIX перед публикацией в Marketplace | Проверен |
+| [Дополнение к 6.1–6.2](changes/archive/2027-01-01-fix-release-qa-findings/proposal.md) | Исправления 0.1.1 по итогам приёмки. Настройки папок, доступность грамматики, Restricted Mode, задержка на алиасах, GitLab, GitHub Actions, Argo и Compose | Завершён |
 
 ## Как продолжить работу
 
-Задачи этапов 2.3–6.2 выполнены и проверены. Следующий шаг — проверить изменения
-OpenSpec перед синхронизацией требований и архивированием в порядке таблицы.
+Для 0.1.1 на Windows проверены шесть профилей и 15 файлов в каждом. Пороги
+p95 соблюдены. При [выдаче доверия папке](../docs/qa/trust-transition.json)
+токены не дублировались. Linux и удалённый Extension Host не проверены.
+Следующий шаг — проверить prepare-marketplace-package перед архивированием.
 Статус «Проверен» означает, что изменение остаётся открытым до архивирования.
 
-- [Руководство и примеры](../README.md)
+- [Руководство и примеры](../docs/guide.md)
 - [Результаты исследования Helm](../docs/helm-assessment.md)
 - [Протокол испытаний и ограничения выпуска](../docs/release-checks.md)
 
-Локальный VSIX проверен. Публикация в Marketplace ожидает подтверждения данных
-издателя, репозитория и лицензии. Поддержка Helm требует отдельного решения.
+До публикации в Marketplace проверить ссылки на GitHub
+и повторить приёмку пакета IliaKustov.shell-in-yaml.
+Поддержка Helm требует отдельного решения.
 
 Перед началом каждого этапа сверить его с действующими требованиями в `openspec/specs/`
 и открытыми изменениями из `openspec list`. Для каждого нового правила добавлять

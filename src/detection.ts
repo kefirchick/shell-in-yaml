@@ -1,4 +1,4 @@
-import { isCloudConfig } from './yaml';
+import { aliasResolver, isCloudConfig } from './yaml';
 import { field, formatAt, isShell, matches } from './formats';
 import { Document, isAlias, isMap, isScalar, isSeq, ParsedNode, Scalar, YAMLSeq } from 'yaml';
 
@@ -77,12 +77,23 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
   const parents = new Map<ParsedNode, ParsedNode[]>();
   const paths = new Map<ParsedNode, string[]>();
   const pairedLists = new Set<ParsedNode>();
+  const references = new Set<ParsedNode>();
   const exclusions = options.excluded?.map(pattern => pattern.split('.'));
   const blocked = (path: string[]) => exclusions?.some(parts => parts.length <= path.length &&
     parts.every((part, i) => part === '*' || part === path[i]));
 
-  function resolve(node: Node) {
-    return isAlias(node) ? node.resolve(document) as ParsedNode | undefined : node;
+  const resolve = aliasResolver(document);
+
+  function composePair(node: Node, path: string[]) {
+    if (!compose || !matches('services.*', path) || !isMap(node)) return;
+    const entrypoint = resolve(field(node, 'entrypoint'));
+    const command = resolve(field(node, 'command'));
+    if (!isSeq(command) || !(isSeq(entrypoint) || isScalar(entrypoint))) return;
+    const prefix = isSeq(entrypoint) ? entrypoint.items : [entrypoint];
+    const items = [...prefix, ...command.items].map(resolve);
+    if (!prefix.length || !items.every(item => isScalar(item) && typeof item.value === 'string')) return;
+    if (!isInvocation((items[0] as Scalar).value, (items[1] as Scalar | undefined)?.value)) return;
+    return { entrypoint, command };
   }
 
   function index(node: Node, path: string[], ancestors: ParsedNode[] = []) {
@@ -90,12 +101,18 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
     paths.set(node, path);
     const nodes = [...ancestors, node];
     parents.set(node, nodes);
+    if (nodes.some(item => !isAlias(item) && item.tag === '!reference')) references.add(node);
     if (isMap(node)) {
       const command = resolve(field(node, 'command'));
       const args = resolve(field(node, 'args'));
       if (isSeq(command) && isSeq(args)) {
         pairedLists.add(command);
         pairedLists.add(args);
+      }
+      const pair = composePair(node, path);
+      if (pair) {
+        pairedLists.add(pair.command);
+        if (isSeq(pair.entrypoint)) pairedLists.add(pair.entrypoint);
       }
       for (const { key, value } of node.items) {
         if (isScalar(key)) index(value, [...path, String(key.value)], nodes);
@@ -108,10 +125,10 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
   const active = new Set<ParsedNode>();
   const expanded = new Map<ParsedNode, Set<string>>();
   function select(node: Node, use: string[], explicit = false, template?: Template) {
-    if (!node || active.has(node) || blocked(use) || blocked(paths.get(node) ?? [])) return;
+    if (!node || references.has(node) || active.has(node) || blocked(use) || blocked(paths.get(node) ?? [])) return;
     if (isAlias(node) || isSeq(node)) {
-      // Повторная ссылка на список может отличаться фильтром его дочерних путей.
-      // В остальных случаях достаточно одного обхода даже для вложенных якорей.
+      // Repeated list aliases may have different filters for child paths.
+      // Otherwise a single traversal suffices even for nested anchors.
       const filters = exclusions?.filter(parts => parts.length > use.length &&
         use.every((part, i) => parts[i] === '*' || parts[i] === part));
       const key = JSON.stringify([explicit, template, compose && use[0] === 'services',
@@ -132,8 +149,10 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
     }
   }
 
-  function argument(command: YAMLSeq.Parsed, path: string[], args?: YAMLSeq.Parsed, env = false) {
-    const at = (i: number) => i < command.items.length ? command.items[i] : args?.items[i - command.items.length];
+  function argument(command: YAMLSeq.Parsed | Scalar.Parsed, path: string[], args?: YAMLSeq.Parsed,
+    env = false, fields = ['command', 'args']) {
+    const items = isSeq(command) ? command.items : [command];
+    const at = (i: number) => resolve(i < items.length ? items[i] : args?.items[i - items.length]);
     let offset = 0;
     if (env) {
       const executable = at(0);
@@ -148,14 +167,14 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
     const first = at(offset), option = at(offset + 1);
     if (!isScalar(first) || !isScalar(option) || !isInvocation(first.value, option.value)) return false;
     const index = offset + 2;
-    const inArgs = index >= command.items.length;
-    const use = args || env ? [...path, inArgs ? 'args' : 'command'] : path;
-    if (isScalar(resolve(at(index)))) select(at(index), [...use, String(inArgs ? index - command.items.length : index)]);
+    const inArgs = index >= items.length;
+    const use = args || env ? [...path, fields[inArgs ? 1 : 0]] : path;
+    if (isScalar(resolve(at(index)))) select(at(index), [...use, String(inArgs ? index - items.length : index)]);
     return true;
   }
 
   function inline(node: Node) {
-    if (!isScalar(node) || selected.has(node) || blocked(paths.get(node) ?? [])) return;
+    if (!isScalar(node) || references.has(node) || selected.has(node) || blocked(paths.get(node) ?? [])) return;
     const script = inlineScript(node);
     if (!script) return;
     if (compose && paths.get(node)?.[0] === 'services') script.templates.add('compose');
@@ -165,6 +184,7 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
   index(document.contents, []);
   const listItems = new Set<ParsedNode>();
   for (const [node, path] of paths) {
+    if (references.has(node)) continue;
     if (isCloudConfig(document) && path.length === 2 && ['bootcmd', 'runcmd'].includes(path[0]) &&
       isSeq(parents.get(node)![1]) && isScalar(resolve(node))) select(node, path);
     const format = formatAt(fileName, path, parents.get(node)!, resolve);
@@ -174,6 +194,8 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
     if (path.at(-1)?.endsWith('.sh') ||
       (isScalar(node) && typeof node.value === 'string' && shebang(node.value))) select(node, path);
     if (isMap(node)) {
+      const pair = composePair(node, path);
+      if (pair) argument(pair.entrypoint, path, pair.command, false, ['entrypoint', 'command']);
       const command = resolve(field(node, 'command'));
       const args = resolve(field(node, 'args'));
       if (isSeq(command)) {

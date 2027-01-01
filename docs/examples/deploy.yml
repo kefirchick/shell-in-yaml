@@ -1,0 +1,7 @@
+deploy:
+  script:
+    - |
+      if [ -n "$CI_COMMIT_TAG" ]; then
+        echo "Deploying release $CI_COMMIT_TAG to production"
+        ./deploy.sh --version "$CI_COMMIT_TAG" --env production
+      fi

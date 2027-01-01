@@ -1,6 +1,7 @@
 const { before, test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const { readFileSync } = require('node:fs');
 const { scripts } = require('../out/detection');
 const { loadShell, tokenize } = require('../out/shell');
 const { parseYaml, projectTokens } = require('../out/yaml');
@@ -327,9 +328,30 @@ test('Отрицательный корпус форматов не даёт н�
   }
 });
 
-test('Каждая строка таблицы README выделяет echo и $TAG', () => {
-  const readme = require('node:fs').readFileSync(path.join(__dirname, '../README.md'), 'utf8');
-  const rows = [...readme.matchAll(/^\| [^|]+ \| `([^`]+)` \| `([^`]+)` \|/gm)];
+test('The README screenshot example highlights the GitLab CI command and variable', () => {
+  const text = readFileSync(path.join(__dirname, '../docs/examples/deploy.yml'), 'utf8');
+  const tokens = highlight(grammar, text, [], { file: 'deploy.yml' });
+  assert.ok(tokens.some(t => t.type === 'function' && text.slice(t.start, t.end) === 'echo'));
+  assert.ok(tokens.some(t => t.type === 'variable' && text.slice(t.start, t.end) === '$CI_COMMIT_TAG'));
+});
+
+test('The README lists all formats and links to the screenshot and guide sections', () => {
+  const readme = readFileSync(path.join(__dirname, '../README.md'), 'utf8');
+  const guide = readFileSync(path.join(__dirname, '../docs/guide.md'), 'utf8');
+  const formats = [...guide.matchAll(/^\| ([^|]+) \| `/gm)].map(m => m[1]).slice(5);
+  assert.equal(formats.length, 15);
+  for (const format of formats) assert.ok(readme.includes(format), format);
+  assert.ok(readme.includes('https://raw.githubusercontent.com/kefirchick/shell-in-yaml/main/docs/examples/deploy.png'));
+  assert.equal(readFileSync(path.join(__dirname, '../docs/examples/deploy.png')).toString('ascii', 1, 4), 'PNG');
+  for (const heading of ['Configuration', 'Troubleshooting']) {
+    assert.ok(guide.split(/\r?\n/).includes('## ' + heading));
+    assert.ok(readme.includes('https://github.com/kefirchick/shell-in-yaml/blob/main/docs/guide.md#' + heading.toLowerCase()));
+  }
+});
+
+test('Every example in the guide table highlights echo and $TAG', () => {
+  const guide = readFileSync(path.join(__dirname, '../docs/guide.md'), 'utf8');
+  const rows = [...guide.matchAll(/^\| [^|]+ \| `([^`]+)` \| `([^`]+)` \|/gm)];
   assert.equal(rows.length, 20);
   for (const [, file, example] of rows) {
     const text = example.replaceAll('\\n', '\n').replaceAll('\\|', '|');

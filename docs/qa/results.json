@@ -1,0 +1,940 @@
+{
+  "profiles": {
+    "old": {
+      "version": "1.90.2",
+      "node": "v20.9.0",
+      "autoActive": true,
+      "addons": {
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.0",
+          true
+        ]
+      },
+      "firstFullDocumentTokens": 5,
+      "workflow": "yaml",
+      "compose": "dockercompose",
+      "commonChecksCompared": 37,
+      "different": []
+    },
+    "rhold": {
+      "version": "1.90.2",
+      "node": "v20.9.0",
+      "autoActive": true,
+      "addons": {
+        "esbenp.prettier-vscode": [
+          "11.0.0",
+          true
+        ],
+        "redhat.vscode-yaml": [
+          "1.15.0",
+          true
+        ],
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.0",
+          true
+        ]
+      },
+      "firstFullDocumentTokens": 5,
+      "formatChanged": true,
+      "workflow": "yaml",
+      "compose": "dockercompose",
+      "commonChecksCompared": 37,
+      "different": []
+    },
+    "stable": {
+      "version": "1.151.1",
+      "node": "v24.22.3",
+      "autoActive": true,
+      "addons": {
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.0",
+          true
+        ]
+      },
+      "firstFullDocumentTokens": 5,
+      "workflow": "yaml",
+      "compose": "dockercompose",
+      "commonChecksCompared": 37,
+      "different": []
+    },
+    "gha": {
+      "version": "1.151.1",
+      "node": "v24.22.3",
+      "autoActive": true,
+      "addons": {
+        "github.vscode-github-actions": [
+          "0.32.3",
+          true
+        ],
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.0",
+          true
+        ]
+      },
+      "firstFullDocumentTokens": 5,
+      "workflow": "github-actions-workflow",
+      "compose": "dockercompose",
+      "commonChecksCompared": 37,
+      "different": []
+    },
+    "next": {
+      "version": "1.152.0-insider",
+      "node": "v24.24.0",
+      "autoActive": true,
+      "addons": {
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.0",
+          true
+        ]
+      },
+      "firstFullDocumentTokens": 5,
+      "workflow": "yaml",
+      "compose": "dockercompose",
+      "commonChecksCompared": 37,
+      "different": []
+    },
+    "rh": {
+      "version": "1.152.0-insider",
+      "node": "v24.24.0",
+      "autoActive": true,
+      "addons": {
+        "esbenp.prettier-vscode": [
+          "12.4.0",
+          true
+        ],
+        "redhat.vscode-yaml": [
+          "2.0.0",
+          true
+        ],
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.0",
+          true
+        ]
+      },
+      "firstFullDocumentTokens": 5,
+      "formatChanged": true,
+      "workflow": "yaml",
+      "compose": "dockercompose",
+      "commonChecksCompared": 37,
+      "different": []
+    }
+  },
+  "corpus": {
+    "tektoncd/catalog/task/git-clone/0.9/git-clone.yaml": {
+      "bytes": 9633,
+      "count": 289,
+      "referenceTokens": 0,
+      "hash": "6acada84244152d95920ec4528c4e09c8656522dc52f74953c01797c23113315"
+    },
+    "go-task/task/Taskfile.yml": {
+      "bytes": 6100,
+      "count": 122,
+      "referenceTokens": 0,
+      "hash": "7e44264706defd4748e61be7707f6f6236b5d9477d592a572b07a1bdaf3a094a"
+    },
+    "apache/airflow/airflow-core/docs/howto/docker-compose/docker-compose.yaml": {
+      "bytes": 13215,
+      "count": 54,
+      "referenceTokens": 0,
+      "hash": "b35d2551c96ed0c20a32609ccc97b474a28f0ca046ecc4f369f473d4bc347767"
+    },
+    "actions/runner/.github/workflows/build.yml": {
+      "bytes": 4451,
+      "count": 16,
+      "referenceTokens": 0,
+      "hash": "f93a8c98ae549cec99f7d7e36ec5a2386ece7206c03a2b692e0b43b1afa50030"
+    },
+    "ansible/ansible/test/integration/targets/command_shell/tasks/main.yml": {
+      "bytes": 15906,
+      "count": 38,
+      "referenceTokens": 0,
+      "hash": "1529d15ff3119dd1287f895fd635ba8655a22367e5082c5d1de79c2de43b893a"
+    },
+    "docker/build-push-action/.github/workflows/ci.yml": {
+      "bytes": 49807,
+      "count": 439,
+      "referenceTokens": 0,
+      "hash": "501a3596e6a869360d8552e06312146f8e3e884a78fed7f278cd4f4a458594f9"
+    },
+    "apache/superset/docker-compose.yml": {
+      "bytes": 11289,
+      "count": 96,
+      "referenceTokens": 0,
+      "hash": "ba76e5cbe4fe47c40b40c1a097d15def779460feeddf91efb5bb4f5e5a702816"
+    },
+    "argoproj/argo-workflows/examples/scripts-bash.yaml": {
+      "bytes": 1273,
+      "count": 4,
+      "referenceTokens": 0,
+      "hash": "67f6d6ceaf8e60a5d8aa27e75ac60d9e5e62bd79480ed2f08474fc2780bc660e"
+    },
+    "getsentry/self-hosted/docker-compose.yml": {
+      "bytes": 32723,
+      "count": 59,
+      "referenceTokens": 0,
+      "hash": "e60f04a44503bcf7ee98daeb091281543ae1e32461f0907873f53e826948d9b9"
+    },
+    "gitlabhq/gitlabhq/.gitlab-ci.yml": {
+      "bytes": 30179,
+      "count": 510,
+      "referenceTokens": 0,
+      "hash": "421bdf772036c8cceb69e530aec2ae10b8c09baf92c957ee246c886146c095bc"
+    },
+    "kubernetes/website/content/en/examples/pods/inject/dapi-envars-pod.yaml": {
+      "bytes": 1006,
+      "count": 22,
+      "referenceTokens": 0,
+      "hash": "803f1f440b6f684c61549cf6627c54eba35f57eef507c1645c0c07a64cbc5667"
+    },
+    "astral-sh/uv/.github/workflows/ci.yml": {
+      "bytes": 16725,
+      "count": 0,
+      "referenceTokens": 0,
+      "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf"
+    },
+    "redis/redis/.github/workflows/daily.yml": {
+      "bytes": 84120,
+      "count": 1915,
+      "referenceTokens": 0,
+      "hash": "4bcdd441a8bf8d93d276852a17d2d38f080f43bf80e5e7aa79ee1be42b46d6a7"
+    },
+    "gitlabhq/gitlabhq/.gitlab/ci/rails.gitlab-ci.yml": {
+      "bytes": 58970,
+      "count": 551,
+      "referenceTokens": 24,
+      "hash": "5b2100defa7c4e64e3c8299e303d030d82650a8ffae1d26d658daf40b33ae18c"
+    },
+    "gitlabhq/gitlabhq/.gitlab/ci/frontend.gitlab-ci.yml": {
+      "bytes": 27505,
+      "count": 353,
+      "referenceTokens": 14,
+      "hash": "5c942f54c3c8f4530ffe44b884162e89c6c5ee5dd291b03c392586a0844a889c"
+    }
+  },
+  "checks": {
+    "first": {
+      "language": "yaml",
+      "count": 5,
+      "sample": [
+        [
+          5,
+          "echo",
+          "function"
+        ],
+        [
+          5,
+          "\"",
+          "string"
+        ],
+        [
+          5,
+          " 👋 ",
+          "string"
+        ],
+        [
+          5,
+          "$TAG",
+          "variable"
+        ],
+        [
+          5,
+          "\"",
+          "string"
+        ]
+      ]
+    },
+    "manual/.github/workflows/check.yml": {
+      "language": "yaml",
+      "count": 5,
+      "sample": [
+        [
+          5,
+          "echo",
+          "function"
+        ],
+        [
+          5,
+          "\"",
+          "string"
+        ],
+        [
+          5,
+          " 👋 ",
+          "string"
+        ],
+        [
+          5,
+          "$TAG",
+          "variable"
+        ],
+        [
+          5,
+          "\"",
+          "string"
+        ]
+      ]
+    },
+    "edit.yml": {
+      "language": "yaml",
+      "count": 4,
+      "sample": [
+        [
+          2,
+          "echo",
+          "function"
+        ],
+        [
+          2,
+          "\"",
+          "string"
+        ],
+        [
+          2,
+          "$TAG",
+          "variable"
+        ],
+        [
+          2,
+          "\"",
+          "string"
+        ]
+      ]
+    },
+    "deploy.yaml": {
+      "language": "yaml",
+      "count": 0,
+      "sample": []
+    },
+    "unicode.yml": {
+      "language": "yaml",
+      "count": 5,
+      "sample": [
+        [
+          3,
+          "echo",
+          "function"
+        ],
+        [
+          3,
+          "\"Привет 👋 ",
+          "string"
+        ],
+        [
+          3,
+          "$TAG",
+          "variable"
+        ],
+        [
+          3,
+          "\"",
+          "string"
+        ],
+        [
+          4,
+          "# конец",
+          "comment"
+        ]
+      ]
+    },
+    "broken.yml": {
+      "language": "yaml",
+      "count": 2,
+      "sample": [
+        [
+          1,
+          "echo",
+          "function"
+        ],
+        [
+          1,
+          "$OK",
+          "variable"
+        ]
+      ]
+    },
+    "anchor.yml": {
+      "language": "yaml",
+      "count": 2,
+      "sample": [
+        [
+          1,
+          "echo",
+          "function"
+        ],
+        [
+          1,
+          "$TAG",
+          "variable"
+        ]
+      ]
+    },
+    "cycle.yml": {
+      "language": "yaml",
+      "count": 2,
+      "sample": [
+        [
+          1,
+          "echo",
+          "function"
+        ],
+        [
+          1,
+          "$TAG",
+          "variable"
+        ]
+      ]
+    },
+    "mixed.yml": {
+      "language": "yaml",
+      "count": 0,
+      "sample": []
+    },
+    "args.yml": {
+      "language": "yaml",
+      "count": 2,
+      "sample": [
+        [
+          2,
+          "echo",
+          "function"
+        ],
+        [
+          2,
+          "$TAG",
+          "variable"
+        ]
+      ]
+    },
+    "compose.yml": {
+      "language": "dockercompose",
+      "count": 2,
+      "sample": [
+        [
+          4,
+          "echo",
+          "function"
+        ],
+        [
+          4,
+          "$TAG",
+          "variable"
+        ]
+      ]
+    },
+    "azure-pipelines.yml": {
+      "language": "yaml",
+      "count": 4,
+      "sample": [
+        [
+          2,
+          "echo",
+          "function"
+        ],
+        [
+          2,
+          "date",
+          "function"
+        ],
+        [
+          2,
+          "-u",
+          "string"
+        ],
+        [
+          2,
+          "$TAG",
+          "variable"
+        ]
+      ]
+    },
+    "wrong.txt": {
+      "language": "plaintext",
+      "count": null
+    },
+    "partial": {
+      "language": "yaml",
+      "count": 1,
+      "sample": [
+        [
+          2,
+          "TAG",
+          "variable"
+        ]
+      ]
+    },
+    "python": {
+      "language": "yaml",
+      "count": 0,
+      "sample": []
+    },
+    "bash": {
+      "language": "yaml",
+      "count": 4,
+      "sample": [
+        [
+          2,
+          "echo",
+          "function"
+        ],
+        [
+          2,
+          "\"",
+          "string"
+        ],
+        [
+          2,
+          "$TAG",
+          "variable"
+        ],
+        [
+          2,
+          "\"",
+          "string"
+        ]
+      ]
+    },
+    "rule": {
+      "language": "yaml",
+      "count": 4,
+      "sample": [
+        [
+          3,
+          "echo",
+          "function"
+        ],
+        [
+          3,
+          "$API",
+          "variable"
+        ],
+        [
+          5,
+          "echo",
+          "function"
+        ],
+        [
+          5,
+          "$WORKER",
+          "variable"
+        ]
+      ]
+    },
+    "exclude": {
+      "language": "yaml",
+      "count": 2,
+      "sample": [
+        [
+          3,
+          "echo",
+          "function"
+        ],
+        [
+          3,
+          "$API",
+          "variable"
+        ]
+      ]
+    },
+    "plainExcluded": {
+      "language": "plaintext",
+      "count": 0,
+      "sample": []
+    },
+    "plainRestored": {
+      "language": "plaintext",
+      "count": 4,
+      "sample": [
+        [
+          3,
+          "echo",
+          "function"
+        ],
+        [
+          3,
+          "$API",
+          "variable"
+        ],
+        [
+          5,
+          "echo",
+          "function"
+        ],
+        [
+          5,
+          "$WORKER",
+          "variable"
+        ]
+      ]
+    },
+    "badRule": {
+      "language": "yaml",
+      "count": null
+    },
+    "restored": {
+      "language": "yaml",
+      "count": 4,
+      "sample": [
+        [
+          2,
+          "echo",
+          "function"
+        ],
+        [
+          2,
+          "\"",
+          "string"
+        ],
+        [
+          2,
+          "$TAG",
+          "variable"
+        ],
+        [
+          2,
+          "\"",
+          "string"
+        ]
+      ]
+    },
+    "formatted": {
+      "language": "yaml",
+      "count": 4,
+      "sample": [
+        [
+          1,
+          "echo",
+          "function"
+        ],
+        [
+          1,
+          "$TAG",
+          "variable"
+        ],
+        [
+          1,
+          "echo",
+          "function"
+        ],
+        [
+          1,
+          "$NEXT",
+          "variable"
+        ]
+      ]
+    }
+  },
+  "measurements": {
+    "direct250.yml": [
+      14.85,
+      16.04,
+      15.99,
+      13.47,
+      12.92,
+      14.73,
+      23.18,
+      13.32,
+      19.16,
+      13.57,
+      13.68,
+      21.44,
+      12.75,
+      15.29,
+      14.74,
+      13.9,
+      12.33,
+      12.04,
+      13.85,
+      12.8,
+      14.32,
+      13.37,
+      17.32,
+      15.27,
+      12.13,
+      14.56,
+      13.77,
+      12.91,
+      13.32,
+      16.66,
+      12.16,
+      22.81,
+      17.18,
+      14.16,
+      12.58,
+      12.81,
+      12.45,
+      15.99,
+      13.16,
+      12.67,
+      17.76,
+      12.91,
+      12.4,
+      12.06,
+      17.98,
+      12.49,
+      18.69,
+      12.58,
+      12.86,
+      12.26
+    ],
+    "alias250.yml": [
+      60.44,
+      55.65,
+      53.15,
+      53.57,
+      53.97,
+      55.57,
+      56.97,
+      60.12,
+      56.07,
+      55.02,
+      55.22,
+      54.5,
+      52.45,
+      53.76,
+      61.43,
+      66.85,
+      67.44,
+      57.96,
+      59.22,
+      70.19,
+      81.25,
+      59.01,
+      62.69,
+      55.99,
+      58.01,
+      56.82,
+      55.15,
+      52.77,
+      62.2,
+      53.01,
+      64.35,
+      63.11,
+      58.53,
+      56.46,
+      54.42,
+      53.52,
+      53.81,
+      57.07,
+      54.2,
+      58.08,
+      58.06,
+      52.81,
+      59.07,
+      56.61,
+      57.92,
+      59.22,
+      52.83,
+      61.53,
+      65.3,
+      59.75
+    ],
+    "direct500.yml": [
+      72.98,
+      28.65,
+      28.72,
+      34.51,
+      27.03,
+      28.12,
+      30.66,
+      28.79,
+      26.97,
+      26.71,
+      25.95,
+      29.52,
+      27.18,
+      27.69,
+      26.14,
+      26.68,
+      31.19,
+      25.97,
+      29.03,
+      26.65,
+      26.25,
+      26.86,
+      27.21,
+      38.97,
+      30.97,
+      31.61,
+      26.75,
+      26.63,
+      27.97,
+      26.92,
+      26.96,
+      27.63,
+      26.46,
+      27.01,
+      26.49,
+      32.6,
+      26.56,
+      26.91,
+      28.68,
+      27.24,
+      30.3,
+      28.47,
+      29.16,
+      35.16,
+      27.03,
+      33.85,
+      26.29,
+      26.62,
+      27.74,
+      26.24
+    ],
+    "alias500.yml": [
+      215.73,
+      202.88,
+      211.48,
+      216.27,
+      223.43,
+      221.18,
+      209.09,
+      209.76,
+      215.03,
+      210.28,
+      217.22,
+      201.26,
+      207.18,
+      215.03,
+      203.46,
+      203.87,
+      184.77,
+      177.07,
+      172.67,
+      174.42,
+      176.22,
+      178.79,
+      176.52,
+      179.19,
+      174.88,
+      176.4,
+      178.02,
+      177.72,
+      175.25,
+      175.11,
+      173.82,
+      173.78,
+      173.04,
+      173.45,
+      173.01,
+      174.03,
+      175.01,
+      176.55,
+      173.98,
+      183.08,
+      225.35,
+      347.48,
+      238.27,
+      286.96,
+      228.1,
+      205.72,
+      212.44,
+      200.59,
+      189.92,
+      178.8
+    ],
+    "direct1000.yml": [
+      52.57,
+      52.03,
+      53.63,
+      52.63,
+      51.82,
+      49.16,
+      52.91,
+      52.06,
+      51.86,
+      51.85,
+      51.43,
+      49.61,
+      50.56,
+      51.47,
+      50.29,
+      51.81,
+      49.71,
+      52.57,
+      58.1,
+      51.12,
+      50.67,
+      51.01,
+      53.1,
+      51.34,
+      51.37,
+      50.27,
+      51.04,
+      95.16,
+      59.31,
+      51.67,
+      53.32,
+      56.79,
+      50.52,
+      50.49,
+      54.31,
+      53.03,
+      52.99,
+      51.44,
+      52.07,
+      85.45,
+      53.88,
+      52.38,
+      54.58,
+      53.08,
+      53.16,
+      51.66,
+      51.77,
+      49.18,
+      49.93,
+      50.48
+    ],
+    "alias1000.yml": [
+      932.59,
+      747.27,
+      689.02,
+      684.84,
+      730.91,
+      683.39,
+      836.83,
+      716.51,
+      734.48,
+      697.55,
+      699.3,
+      701.34,
+      759.76,
+      691.79,
+      679.99,
+      675.95,
+      673.6,
+      895.17,
+      714.14,
+      680.24,
+      674.53,
+      689.24,
+      676.56,
+      680.63,
+      849.8,
+      748.97,
+      759.95,
+      693.36,
+      785.63,
+      763.17,
+      1056.35,
+      872.98,
+      691.89,
+      680.06,
+      752.59,
+      687.1,
+      756.57,
+      777.29,
+      799.02,
+      684.01,
+      674.05,
+      975.21,
+      753.68,
+      698.16,
+      788.23,
+      912.39,
+      881.26,
+      701.59,
+      682.36,
+      682.19
+    ]
+  }
+}

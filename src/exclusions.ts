@@ -13,7 +13,7 @@ function valid(item: unknown): item is Exclusion {
     values.every(value => typeof value === 'string' && value.trim().length > 0));
 }
 
-// null исключает весь документ ещё до разбора YAML.
+// A null result excludes the entire document before parsing.
 export function excludedPaths(settings: unknown, language: string, matchesFile?: (mask: string) => boolean) {
   const paths: string[] = [];
   if (!Array.isArray(settings)) return paths;

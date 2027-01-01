@@ -1,16 +1,74 @@
-import { CST, parseAllDocuments, Scalar } from 'yaml';
+import { CST, isAlias, isScalar, LineCounter, parseAllDocuments, ParsedNode, Scalar, visit, YAMLParseError } from 'yaml';
 import type { ShellToken } from './shell';
 
 const cloudConfigs = new WeakSet<object>();
+
+// Build one index per AST. Reused names resolve to the nearest preceding definition.
+export function aliasResolver(document: ReturnType<typeof parseAllDocuments>[number]) {
+  const anchors = new Map<string, ParsedNode>();
+  const aliases = new Map<ParsedNode, ParsedNode | undefined>();
+  visit(document, {
+    Node(_key, node) {
+      if (isAlias(node)) aliases.set(node as ParsedNode, anchors.get(node.source));
+      else if (node.anchor) anchors.set(node.anchor, node as ParsedNode);
+    }
+  });
+  return (node: ParsedNode | null | undefined) => isAlias(node) ? aliases.get(node) : node;
+}
 
 export function isCloudConfig(document: object) {
   return cloudConfigs.has(document);
 }
 
 export function parseYaml(text: string) {
-  const documents = parseAllDocuments(text, { keepSourceTokens: true });
+  const lines = new LineCounter();
+  const documents = parseAllDocuments(text, { keepSourceTokens: true, uniqueKeys: false, lineCounter: lines });
+  for (const document of documents) {
+    visit(document, {
+      Map(_key, map) {
+        const scalars = new Set<unknown>(), nodes = new Set<unknown>();
+        for (const pair of map.items) {
+          const key = pair.key as ParsedNode | null;
+          const scalar = isScalar(key);
+          const value = isScalar(key) ? key.value : key;
+          // yaml compares values with ===, so NaN never equals itself.
+          if (typeof value === 'number' && Number.isNaN(value)) continue;
+          const seen = scalar ? scalars : nodes;
+          if (seen.has(value)) {
+            const last = !pair.srcToken?.key ? pair.srcToken?.start.at(-1) : undefined;
+            const start = last ? last.offset + last.source.length : key?.range?.[0] ?? map.range?.[0] ?? 0;
+            document.errors.push(duplicateKeyError(text, lines, start));
+          }
+          seen.add(value);
+        }
+      }
+    });
+  }
   if (documents.length && /^\uFEFF?#cloud-config(?:\r?\n|$)/.test(text)) cloudConfigs.add(documents[0]);
   return documents;
+}
+
+function duplicateKeyError(text: string, lines: LineCounter, start: number) {
+  const error = new YAMLParseError([start, start + 1], 'DUPLICATE_KEY', 'Map keys must be unique');
+  const position = lines.linePos(start);
+  error.linePos = [position, lines.linePos(start + 1)];
+  const { line, col } = position;
+  let column = col - 1;
+  let source = text.substring(lines.lineStarts[line - 1], lines.lineStarts[line]).replace(/[\r\n]+$/, '');
+  if (column >= 60 && source.length > 80) {
+    const removed = Math.min(column - 39, source.length - 79);
+    source = '…' + source.substring(removed);
+    column -= removed - 1;
+  }
+  if (source.length > 80) source = source.substring(0, 79) + '…';
+  if (line > 1 && /^ *$/.test(source.substring(0, column))) {
+    let previous = text.substring(lines.lineStarts[line - 2], lines.lineStarts[line - 1]);
+    if (previous.length > 80) previous = previous.substring(0, 79) + '…\n';
+    source = previous + source;
+  }
+  error.message += ` at line ${line}, column ${col}`;
+  if (/[^ ]/.test(source)) error.message += `:\n\n${source}\n${' '.repeat(column)}^\n`;
+  return error;
 }
 
 export interface Span {
@@ -38,7 +96,7 @@ export function sourceMap(node: Scalar.Parsed) {
   for (let i = 0; i < raw.length;) {
     if (double && raw[i] === '\\' && /[\r\n]/.test(raw[i + 1])) i++;
     if (raw[i] === '\r' || raw[i] === '\n' || (block && i === 0 && raw[i] === ' ')) {
-      // Парсер уже свернул переносы. Вставленные пробелы не имеют позиции в YAML.
+      // The parser has folded line breaks. Inserted spaces have no source position.
       while (/[ \t\r\n]/.test(raw[i])) i++;
       while (/[ \t\n]/.test(value[pos])) pos++;
       continue;

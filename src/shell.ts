@@ -60,7 +60,7 @@ function rawTokens(grammar: IGrammar, script: string) {
 export function tokenize(grammar: IGrammar, script: string, templates?: Set<Template>) {
   const spans = templates && intervals(script, templates);
   if (!spans?.length) return rawTokens(grammar, script);
-  // Пробелы сохраняют индексы UTF-16 и не становятся командой перед Jinja-блоком.
+  // Spaces preserve UTF-16 offsets without introducing a command before a Jinja block.
   const chars = script.split('');
   for (const { start, end } of spans) {
     for (let i = start; i < end; i++) if (chars[i] !== '\n') chars[i] = ' ';

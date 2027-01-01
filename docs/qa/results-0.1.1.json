@@ -1,0 +1,8379 @@
+{
+  "package": {
+    "file": "shell-in-yaml-0.1.1.vsix",
+    "bytes": 623454,
+    "sha256": "9762465c9630cb2aeaf3fc0d462bfd27401f4d3e107cf440d30e5b1fbd137e3a"
+  },
+  "profiles": {
+    "old": {
+      "version": "1.90.2",
+      "node": "v20.9.0",
+      "cpu": "12th Gen Intel(R) Core(TM) i3-1215U",
+      "platform": "win32",
+      "release": "10.0.19043",
+      "cases": {
+        "first": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "tektoncd/catalog/task/git-clone/0.9/git-clone.yaml": {
+          "language": "yaml",
+          "count": 289,
+          "referenceTokens": 0,
+          "hash": "6acada84244152d95920ec4528c4e09c8656522dc52f74953c01797c23113315",
+          "sample": [
+            [
+              173,
+              "#!/usr/bin/env sh",
+              "comment"
+            ],
+            [
+              174,
+              "set",
+              "function"
+            ],
+            [
+              174,
+              "-eu",
+              "string"
+            ],
+            [
+              176,
+              "if",
+              "keyword"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "${PARAM_VERBOSE}",
+              "variable"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "=",
+              "operator"
+            ],
+            [
+              176,
+              "\"true\"",
+              "string"
+            ],
+            [
+              176,
+              ";",
+              "operator"
+            ]
+          ]
+        },
+        "go-task/task/Taskfile.yml": {
+          "language": "yaml",
+          "count": 122,
+          "referenceTokens": 0,
+          "hash": "7e44264706defd4748e61be7707f6f6236b5d9477d592a572b07a1bdaf3a094a",
+          "sample": [
+            [
+              25,
+              "go",
+              "function"
+            ],
+            [
+              25,
+              "run",
+              "string"
+            ],
+            [
+              25,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              25,
+              "{{.CLI_ARGS}}",
+              "string"
+            ],
+            [
+              34,
+              "go",
+              "function"
+            ],
+            [
+              34,
+              "install",
+              "string"
+            ],
+            [
+              34,
+              "-v",
+              "string"
+            ],
+            [
+              34,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              52,
+              "find",
+              "function"
+            ],
+            [
+              52,
+              ".",
+              "string"
+            ]
+          ]
+        },
+        "apache/airflow/airflow-core/docs/howto/docker-compose/docker-compose.yaml": {
+          "language": "dockercompose",
+          "count": 262,
+          "referenceTokens": 0,
+          "hash": "0c54787b919312b438efa60461dcc7332c37884bfe4bb8579758b55ade069e80",
+          "sample": [
+            [
+              143,
+              "airflow",
+              "function"
+            ],
+            [
+              143,
+              "jobs",
+              "string"
+            ],
+            [
+              143,
+              "check",
+              "string"
+            ],
+            [
+              143,
+              "--job-type",
+              "string"
+            ],
+            [
+              143,
+              "SchedulerJob",
+              "string"
+            ],
+            [
+              143,
+              "--hostname",
+              "string"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              143,
+              "${HOSTNAME}",
+              "variable"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              158,
+              "airflow",
+              "function"
+            ]
+          ]
+        },
+        "actions/runner/.github/workflows/build.yml": {
+          "language": "yaml",
+          "count": 16,
+          "referenceTokens": 0,
+          "hash": "f93a8c98ae549cec99f7d7e36ec5a2386ece7206c03a2b692e0b43b1afa50030",
+          "sample": [
+            [
+              40,
+              "npm",
+              "function"
+            ],
+            [
+              40,
+              "ci",
+              "string"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "format-check",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "lint",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ]
+          ]
+        },
+        "ansible/ansible/test/integration/targets/command_shell/tasks/main.yml": {
+          "language": "yaml",
+          "count": 38,
+          "referenceTokens": 0,
+          "hash": "1529d15ff3119dd1287f895fd635ba8655a22367e5082c5d1de79c2de43b893a",
+          "sample": [
+            [
+              92,
+              "which",
+              "function"
+            ],
+            [
+              92,
+              "bash",
+              "string"
+            ],
+            [
+              286,
+              "echo",
+              "function"
+            ],
+            [
+              286,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              297,
+              "echo",
+              "function"
+            ],
+            [
+              297,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              314,
+              "/test.sh",
+              "function"
+            ],
+            [
+              344,
+              "./test.sh",
+              "function"
+            ],
+            [
+              366,
+              "/test.sh",
+              "function"
+            ],
+            [
+              366,
+              ">",
+              "operator"
+            ]
+          ]
+        },
+        "docker/build-push-action/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 439,
+          "referenceTokens": 0,
+          "hash": "501a3596e6a869360d8552e06312146f8e3e884a78fed7f278cd4f4a458594f9",
+          "sample": [
+            [
+              95,
+              "docker",
+              "function"
+            ],
+            [
+              95,
+              "buildx",
+              "string"
+            ],
+            [
+              95,
+              "imagetools",
+              "string"
+            ],
+            [
+              95,
+              "inspect",
+              "string"
+            ],
+            [
+              95,
+              "localhost:5000/name/app:1.0.0",
+              "string"
+            ],
+            [
+              95,
+              "--format",
+              "string"
+            ],
+            [
+              95,
+              "'{{json .}}'",
+              "string"
+            ],
+            [
+              99,
+              "if",
+              "keyword"
+            ],
+            [
+              99,
+              "-z",
+              "operator"
+            ],
+            [
+              99,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "apache/superset/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 96,
+          "referenceTokens": 0,
+          "hash": "ba76e5cbe4fe47c40b40c1a097d15def779460feeddf91efb5bb4f5e5a702816",
+          "sample": [
+            [
+              75,
+              "url",
+              "variable"
+            ],
+            [
+              75,
+              "=",
+              "operator"
+            ],
+            [
+              75,
+              "\"http://host.docker.internal:9000/static/assets/manifest.json\"",
+              "string"
+            ],
+            [
+              76,
+              "max_attempts",
+              "variable"
+            ],
+            [
+              76,
+              "=",
+              "operator"
+            ],
+            [
+              76,
+              "300",
+              "string"
+            ],
+            [
+              76,
+              "# ~10 minutes at 2s intervals; first build can be slow",
+              "comment"
+            ],
+            [
+              77,
+              "echo",
+              "function"
+            ],
+            [
+              77,
+              "\"Waiting for webpack dev server at ",
+              "string"
+            ],
+            [
+              77,
+              "$url",
+              "variable"
+            ]
+          ]
+        },
+        "argoproj/argo-workflows/examples/scripts-bash.yaml": {
+          "language": "yaml",
+          "count": 18,
+          "referenceTokens": 0,
+          "hash": "766b6f674c983a093e3de1139f1e54c8c1f3de051c5cfac2b4730616a40d8798",
+          "sample": [
+            [
+              31,
+              "cat",
+              "function"
+            ],
+            [
+              31,
+              "/dev/urandom",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "od",
+              "function"
+            ],
+            [
+              31,
+              "-N2",
+              "string"
+            ],
+            [
+              31,
+              "-An",
+              "string"
+            ],
+            [
+              31,
+              "-i",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "awk",
+              "function"
+            ],
+            [
+              31,
+              "-v",
+              "string"
+            ]
+          ]
+        },
+        "getsentry/self-hosted/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 59,
+          "referenceTokens": 0,
+          "hash": "e60f04a44503bcf7ee98daeb091281543ae1e32461f0907873f53e826948d9b9",
+          "sample": [
+            [
+              144,
+              "echo",
+              "function"
+            ],
+            [
+              144,
+              "stats",
+              "string"
+            ],
+            [
+              144,
+              "|",
+              "operator"
+            ],
+            [
+              144,
+              "nc",
+              "function"
+            ],
+            [
+              144,
+              "127.0.0.1",
+              "string"
+            ],
+            [
+              144,
+              "11211",
+              "string"
+            ],
+            [
+              150,
+              "valkey-cli",
+              "function"
+            ],
+            [
+              150,
+              "ping",
+              "string"
+            ],
+            [
+              150,
+              "|",
+              "operator"
+            ],
+            [
+              150,
+              "grep",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 510,
+          "referenceTokens": 0,
+          "hash": "421bdf772036c8cceb69e530aec2ae10b8c09baf92c957ee246c886146c095bc",
+          "sample": [
+            [
+              44,
+              "if",
+              "keyword"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "$ENABLE_PACKFILE_URI_CI",
+              "variable"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "=",
+              "operator"
+            ],
+            [
+              44,
+              "\"true\"",
+              "string"
+            ],
+            [
+              44,
+              ";",
+              "operator"
+            ],
+            [
+              44,
+              "then",
+              "keyword"
+            ],
+            [
+              44,
+              "git",
+              "function"
+            ],
+            [
+              44,
+              "config",
+              "string"
+            ]
+          ]
+        },
+        "kubernetes/website/content/en/examples/pods/inject/dapi-envars-pod.yaml": {
+          "language": "yaml",
+          "count": 22,
+          "referenceTokens": 0,
+          "hash": "803f1f440b6f684c61549cf6627c54eba35f57eef507c1645c0c07a64cbc5667",
+          "sample": [
+            [
+              11,
+              "while",
+              "keyword"
+            ],
+            [
+              11,
+              "true",
+              "function"
+            ],
+            [
+              11,
+              ";",
+              "operator"
+            ],
+            [
+              11,
+              "do",
+              "keyword"
+            ],
+            [
+              12,
+              "echo",
+              "function"
+            ],
+            [
+              12,
+              "-en",
+              "string"
+            ],
+            [
+              12,
+              "'\\n'",
+              "string"
+            ],
+            [
+              12,
+              ";",
+              "operator"
+            ],
+            [
+              13,
+              "printenv",
+              "function"
+            ],
+            [
+              13,
+              "MY_NODE_NAME",
+              "string"
+            ]
+          ]
+        },
+        "astral-sh/uv/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 43,
+          "referenceTokens": 0,
+          "hash": "c4ee73b8d38bdcd01ee37b45dc98870043be97a76bcda3048996176c30aabab1",
+          "sample": [
+            [
+              340,
+              "# Build a yet unused version of `astral-test-pypa-gh-action`",
+              "comment"
+            ],
+            [
+              341,
+              "mkdir",
+              "function"
+            ],
+            [
+              341,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              342,
+              "cd",
+              "function"
+            ],
+            [
+              342,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              343,
+              ".",
+              "function"
+            ],
+            [
+              343,
+              "./uv",
+              "string"
+            ],
+            [
+              343,
+              "init",
+              "string"
+            ],
+            [
+              343,
+              "--package",
+              "string"
+            ],
+            [
+              343,
+              "--no-workspace",
+              "string"
+            ]
+          ]
+        },
+        "redis/redis/.github/workflows/daily.yml": {
+          "language": "yaml",
+          "count": 2039,
+          "referenceTokens": 0,
+          "hash": "d0cd816c9fb23dcbfa060cd43232a81a4e2cb59ffa912b0b9cb9441b80031424",
+          "sample": [
+            [
+              47,
+              "echo",
+              "function"
+            ],
+            [
+              47,
+              "\"GITHUB_REPOSITORY=",
+              "string"
+            ],
+            [
+              47,
+              "\"",
+              "string"
+            ],
+            [
+              47,
+              ">>",
+              "operator"
+            ],
+            [
+              47,
+              "$GITHUB_ENV",
+              "variable"
+            ],
+            [
+              48,
+              "echo",
+              "function"
+            ],
+            [
+              48,
+              "\"GITHUB_HEAD_REF=",
+              "string"
+            ],
+            [
+              48,
+              "\"",
+              "string"
+            ],
+            [
+              48,
+              ">>",
+              "operator"
+            ],
+            [
+              48,
+              "$GITHUB_ENV",
+              "variable"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/rails.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 527,
+          "referenceTokens": 0,
+          "hash": "016114b6693e6aa1ef075e8f3b0b62e19e47ad5fd2565992dc39b6bc3d44db61",
+          "sample": [
+            [
+              26,
+              "source",
+              "function"
+            ],
+            [
+              26,
+              "scripts/gitlab_component_helpers.sh",
+              "string"
+            ],
+            [
+              27,
+              "setup_test_env",
+              "function"
+            ],
+            [
+              72,
+              "source",
+              "function"
+            ],
+            [
+              72,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              73,
+              "bundle_install_script",
+              "function"
+            ],
+            [
+              144,
+              "rspec_section",
+              "function"
+            ],
+            [
+              144,
+              "rspec_simple_job",
+              "string"
+            ],
+            [
+              144,
+              "\"-- spec/graphql/all_queries_spec.rb\"",
+              "string"
+            ],
+            [
+              153,
+              "set",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/frontend.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 339,
+          "referenceTokens": 0,
+          "hash": "c223f52cae1ef25305b1919da74d5b784bb46b90ea2b809f80c90967684091ef",
+          "sample": [
+            [
+              33,
+              "scripts/compile_assets",
+              "function"
+            ],
+            [
+              34,
+              "scripts/build_assets_image",
+              "function"
+            ],
+            [
+              57,
+              "source",
+              "function"
+            ],
+            [
+              57,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              58,
+              "echo",
+              "function"
+            ],
+            [
+              58,
+              "\"GLCI_ASSETS_IMAGE_TAG=$(",
+              "string"
+            ],
+            [
+              58,
+              "assets_image_tag",
+              "function"
+            ],
+            [
+              58,
+              ")\"",
+              "string"
+            ],
+            [
+              58,
+              ">",
+              "operator"
+            ],
+            [
+              58,
+              "$GLCI_ASSETS_TAG_ENV_FILE_PATH",
+              "variable"
+            ]
+          ]
+        },
+        "manual/.github/workflows/check.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "edit.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "deploy.yaml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "unicode.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "3d767a6345d90b48f049f57a683a002f218f719b801f982638abfb901c2df078",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "\"Привет 👋 ",
+              "string"
+            ],
+            [
+              3,
+              "$TAG",
+              "variable"
+            ],
+            [
+              3,
+              "\"",
+              "string"
+            ],
+            [
+              4,
+              "# конец",
+              "comment"
+            ]
+          ]
+        },
+        "broken.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "399f25195c989b6b9a05512abf6182834946293e31b2179ee069103197119fbc",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$OK",
+              "variable"
+            ]
+          ]
+        },
+        "anchor.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "cycle.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "mixed.yml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "args.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "f4eee7921a2ccc8839f2ae65a11eea5a18920300793e04e7f15356d6b2d5da53",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "compose.yml": {
+          "language": "dockercompose",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "ee354b5191739caa35f1e5da24cd3aaa136f984d926b32e69919b5381020b38e",
+          "sample": [
+            [
+              4,
+              "echo",
+              "function"
+            ],
+            [
+              4,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "azure-pipelines.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "e645a4cbf1764c435fb640542382e9ebf605d2a1e3bb0f3ab212e44522549afc",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "date",
+              "function"
+            ],
+            [
+              2,
+              "-u",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "wrong.txt": {
+          "language": "plaintext",
+          "count": null
+        },
+        "partial": {
+          "language": "yaml",
+          "count": 1,
+          "referenceTokens": 0,
+          "hash": "f5324547b5cf214b41e3c3a6954277e56a64a78dca458c057b3b116ca75bfb68",
+          "sample": [
+            [
+              2,
+              "TAG",
+              "variable"
+            ]
+          ]
+        },
+        "python": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "bash": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "rule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "exclude": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "802b576646d925cb4321fba64a5be430a2455b1302726ee45e0e6e60b105b0be",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ]
+          ]
+        },
+        "plainExcluded": {
+          "language": "plaintext",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "plainRestored": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "badRule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "ruleRecovered": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "restored": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        }
+      },
+      "extensions": {
+        "ms-vscode.js-debug": [
+          "1.90.0",
+          false
+        ],
+        "ms-vscode.js-debug-companion": [
+          "1.1.2",
+          false
+        ],
+        "ms-vscode.vscode-js-profile-table": [
+          "1.0.9",
+          false
+        ],
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.1",
+          true
+        ],
+        "local.shell-qa-driver": [
+          "0.0.1",
+          false
+        ]
+      },
+      "autoActive": true,
+      "firstFullDocumentTokens": 5
+    },
+    "rhold": {
+      "version": "1.90.2",
+      "node": "v20.9.0",
+      "cpu": "12th Gen Intel(R) Core(TM) i3-1215U",
+      "platform": "win32",
+      "release": "10.0.19043",
+      "cases": {
+        "first": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "tektoncd/catalog/task/git-clone/0.9/git-clone.yaml": {
+          "language": "yaml",
+          "count": 289,
+          "referenceTokens": 0,
+          "hash": "6acada84244152d95920ec4528c4e09c8656522dc52f74953c01797c23113315",
+          "sample": [
+            [
+              173,
+              "#!/usr/bin/env sh",
+              "comment"
+            ],
+            [
+              174,
+              "set",
+              "function"
+            ],
+            [
+              174,
+              "-eu",
+              "string"
+            ],
+            [
+              176,
+              "if",
+              "keyword"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "${PARAM_VERBOSE}",
+              "variable"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "=",
+              "operator"
+            ],
+            [
+              176,
+              "\"true\"",
+              "string"
+            ],
+            [
+              176,
+              ";",
+              "operator"
+            ]
+          ]
+        },
+        "go-task/task/Taskfile.yml": {
+          "language": "yaml",
+          "count": 122,
+          "referenceTokens": 0,
+          "hash": "7e44264706defd4748e61be7707f6f6236b5d9477d592a572b07a1bdaf3a094a",
+          "sample": [
+            [
+              25,
+              "go",
+              "function"
+            ],
+            [
+              25,
+              "run",
+              "string"
+            ],
+            [
+              25,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              25,
+              "{{.CLI_ARGS}}",
+              "string"
+            ],
+            [
+              34,
+              "go",
+              "function"
+            ],
+            [
+              34,
+              "install",
+              "string"
+            ],
+            [
+              34,
+              "-v",
+              "string"
+            ],
+            [
+              34,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              52,
+              "find",
+              "function"
+            ],
+            [
+              52,
+              ".",
+              "string"
+            ]
+          ]
+        },
+        "apache/airflow/airflow-core/docs/howto/docker-compose/docker-compose.yaml": {
+          "language": "dockercompose",
+          "count": 262,
+          "referenceTokens": 0,
+          "hash": "0c54787b919312b438efa60461dcc7332c37884bfe4bb8579758b55ade069e80",
+          "sample": [
+            [
+              143,
+              "airflow",
+              "function"
+            ],
+            [
+              143,
+              "jobs",
+              "string"
+            ],
+            [
+              143,
+              "check",
+              "string"
+            ],
+            [
+              143,
+              "--job-type",
+              "string"
+            ],
+            [
+              143,
+              "SchedulerJob",
+              "string"
+            ],
+            [
+              143,
+              "--hostname",
+              "string"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              143,
+              "${HOSTNAME}",
+              "variable"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              158,
+              "airflow",
+              "function"
+            ]
+          ]
+        },
+        "actions/runner/.github/workflows/build.yml": {
+          "language": "yaml",
+          "count": 16,
+          "referenceTokens": 0,
+          "hash": "f93a8c98ae549cec99f7d7e36ec5a2386ece7206c03a2b692e0b43b1afa50030",
+          "sample": [
+            [
+              40,
+              "npm",
+              "function"
+            ],
+            [
+              40,
+              "ci",
+              "string"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "format-check",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "lint",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ]
+          ]
+        },
+        "ansible/ansible/test/integration/targets/command_shell/tasks/main.yml": {
+          "language": "yaml",
+          "count": 38,
+          "referenceTokens": 0,
+          "hash": "1529d15ff3119dd1287f895fd635ba8655a22367e5082c5d1de79c2de43b893a",
+          "sample": [
+            [
+              92,
+              "which",
+              "function"
+            ],
+            [
+              92,
+              "bash",
+              "string"
+            ],
+            [
+              286,
+              "echo",
+              "function"
+            ],
+            [
+              286,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              297,
+              "echo",
+              "function"
+            ],
+            [
+              297,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              314,
+              "/test.sh",
+              "function"
+            ],
+            [
+              344,
+              "./test.sh",
+              "function"
+            ],
+            [
+              366,
+              "/test.sh",
+              "function"
+            ],
+            [
+              366,
+              ">",
+              "operator"
+            ]
+          ]
+        },
+        "docker/build-push-action/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 439,
+          "referenceTokens": 0,
+          "hash": "501a3596e6a869360d8552e06312146f8e3e884a78fed7f278cd4f4a458594f9",
+          "sample": [
+            [
+              95,
+              "docker",
+              "function"
+            ],
+            [
+              95,
+              "buildx",
+              "string"
+            ],
+            [
+              95,
+              "imagetools",
+              "string"
+            ],
+            [
+              95,
+              "inspect",
+              "string"
+            ],
+            [
+              95,
+              "localhost:5000/name/app:1.0.0",
+              "string"
+            ],
+            [
+              95,
+              "--format",
+              "string"
+            ],
+            [
+              95,
+              "'{{json .}}'",
+              "string"
+            ],
+            [
+              99,
+              "if",
+              "keyword"
+            ],
+            [
+              99,
+              "-z",
+              "operator"
+            ],
+            [
+              99,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "apache/superset/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 96,
+          "referenceTokens": 0,
+          "hash": "ba76e5cbe4fe47c40b40c1a097d15def779460feeddf91efb5bb4f5e5a702816",
+          "sample": [
+            [
+              75,
+              "url",
+              "variable"
+            ],
+            [
+              75,
+              "=",
+              "operator"
+            ],
+            [
+              75,
+              "\"http://host.docker.internal:9000/static/assets/manifest.json\"",
+              "string"
+            ],
+            [
+              76,
+              "max_attempts",
+              "variable"
+            ],
+            [
+              76,
+              "=",
+              "operator"
+            ],
+            [
+              76,
+              "300",
+              "string"
+            ],
+            [
+              76,
+              "# ~10 minutes at 2s intervals; first build can be slow",
+              "comment"
+            ],
+            [
+              77,
+              "echo",
+              "function"
+            ],
+            [
+              77,
+              "\"Waiting for webpack dev server at ",
+              "string"
+            ],
+            [
+              77,
+              "$url",
+              "variable"
+            ]
+          ]
+        },
+        "argoproj/argo-workflows/examples/scripts-bash.yaml": {
+          "language": "yaml",
+          "count": 18,
+          "referenceTokens": 0,
+          "hash": "766b6f674c983a093e3de1139f1e54c8c1f3de051c5cfac2b4730616a40d8798",
+          "sample": [
+            [
+              31,
+              "cat",
+              "function"
+            ],
+            [
+              31,
+              "/dev/urandom",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "od",
+              "function"
+            ],
+            [
+              31,
+              "-N2",
+              "string"
+            ],
+            [
+              31,
+              "-An",
+              "string"
+            ],
+            [
+              31,
+              "-i",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "awk",
+              "function"
+            ],
+            [
+              31,
+              "-v",
+              "string"
+            ]
+          ]
+        },
+        "getsentry/self-hosted/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 59,
+          "referenceTokens": 0,
+          "hash": "e60f04a44503bcf7ee98daeb091281543ae1e32461f0907873f53e826948d9b9",
+          "sample": [
+            [
+              144,
+              "echo",
+              "function"
+            ],
+            [
+              144,
+              "stats",
+              "string"
+            ],
+            [
+              144,
+              "|",
+              "operator"
+            ],
+            [
+              144,
+              "nc",
+              "function"
+            ],
+            [
+              144,
+              "127.0.0.1",
+              "string"
+            ],
+            [
+              144,
+              "11211",
+              "string"
+            ],
+            [
+              150,
+              "valkey-cli",
+              "function"
+            ],
+            [
+              150,
+              "ping",
+              "string"
+            ],
+            [
+              150,
+              "|",
+              "operator"
+            ],
+            [
+              150,
+              "grep",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 510,
+          "referenceTokens": 0,
+          "hash": "421bdf772036c8cceb69e530aec2ae10b8c09baf92c957ee246c886146c095bc",
+          "sample": [
+            [
+              44,
+              "if",
+              "keyword"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "$ENABLE_PACKFILE_URI_CI",
+              "variable"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "=",
+              "operator"
+            ],
+            [
+              44,
+              "\"true\"",
+              "string"
+            ],
+            [
+              44,
+              ";",
+              "operator"
+            ],
+            [
+              44,
+              "then",
+              "keyword"
+            ],
+            [
+              44,
+              "git",
+              "function"
+            ],
+            [
+              44,
+              "config",
+              "string"
+            ]
+          ]
+        },
+        "kubernetes/website/content/en/examples/pods/inject/dapi-envars-pod.yaml": {
+          "language": "yaml",
+          "count": 22,
+          "referenceTokens": 0,
+          "hash": "803f1f440b6f684c61549cf6627c54eba35f57eef507c1645c0c07a64cbc5667",
+          "sample": [
+            [
+              11,
+              "while",
+              "keyword"
+            ],
+            [
+              11,
+              "true",
+              "function"
+            ],
+            [
+              11,
+              ";",
+              "operator"
+            ],
+            [
+              11,
+              "do",
+              "keyword"
+            ],
+            [
+              12,
+              "echo",
+              "function"
+            ],
+            [
+              12,
+              "-en",
+              "string"
+            ],
+            [
+              12,
+              "'\\n'",
+              "string"
+            ],
+            [
+              12,
+              ";",
+              "operator"
+            ],
+            [
+              13,
+              "printenv",
+              "function"
+            ],
+            [
+              13,
+              "MY_NODE_NAME",
+              "string"
+            ]
+          ]
+        },
+        "astral-sh/uv/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 43,
+          "referenceTokens": 0,
+          "hash": "c4ee73b8d38bdcd01ee37b45dc98870043be97a76bcda3048996176c30aabab1",
+          "sample": [
+            [
+              340,
+              "# Build a yet unused version of `astral-test-pypa-gh-action`",
+              "comment"
+            ],
+            [
+              341,
+              "mkdir",
+              "function"
+            ],
+            [
+              341,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              342,
+              "cd",
+              "function"
+            ],
+            [
+              342,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              343,
+              ".",
+              "function"
+            ],
+            [
+              343,
+              "./uv",
+              "string"
+            ],
+            [
+              343,
+              "init",
+              "string"
+            ],
+            [
+              343,
+              "--package",
+              "string"
+            ],
+            [
+              343,
+              "--no-workspace",
+              "string"
+            ]
+          ]
+        },
+        "redis/redis/.github/workflows/daily.yml": {
+          "language": "yaml",
+          "count": 2039,
+          "referenceTokens": 0,
+          "hash": "d0cd816c9fb23dcbfa060cd43232a81a4e2cb59ffa912b0b9cb9441b80031424",
+          "sample": [
+            [
+              47,
+              "echo",
+              "function"
+            ],
+            [
+              47,
+              "\"GITHUB_REPOSITORY=",
+              "string"
+            ],
+            [
+              47,
+              "\"",
+              "string"
+            ],
+            [
+              47,
+              ">>",
+              "operator"
+            ],
+            [
+              47,
+              "$GITHUB_ENV",
+              "variable"
+            ],
+            [
+              48,
+              "echo",
+              "function"
+            ],
+            [
+              48,
+              "\"GITHUB_HEAD_REF=",
+              "string"
+            ],
+            [
+              48,
+              "\"",
+              "string"
+            ],
+            [
+              48,
+              ">>",
+              "operator"
+            ],
+            [
+              48,
+              "$GITHUB_ENV",
+              "variable"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/rails.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 527,
+          "referenceTokens": 0,
+          "hash": "016114b6693e6aa1ef075e8f3b0b62e19e47ad5fd2565992dc39b6bc3d44db61",
+          "sample": [
+            [
+              26,
+              "source",
+              "function"
+            ],
+            [
+              26,
+              "scripts/gitlab_component_helpers.sh",
+              "string"
+            ],
+            [
+              27,
+              "setup_test_env",
+              "function"
+            ],
+            [
+              72,
+              "source",
+              "function"
+            ],
+            [
+              72,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              73,
+              "bundle_install_script",
+              "function"
+            ],
+            [
+              144,
+              "rspec_section",
+              "function"
+            ],
+            [
+              144,
+              "rspec_simple_job",
+              "string"
+            ],
+            [
+              144,
+              "\"-- spec/graphql/all_queries_spec.rb\"",
+              "string"
+            ],
+            [
+              153,
+              "set",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/frontend.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 339,
+          "referenceTokens": 0,
+          "hash": "c223f52cae1ef25305b1919da74d5b784bb46b90ea2b809f80c90967684091ef",
+          "sample": [
+            [
+              33,
+              "scripts/compile_assets",
+              "function"
+            ],
+            [
+              34,
+              "scripts/build_assets_image",
+              "function"
+            ],
+            [
+              57,
+              "source",
+              "function"
+            ],
+            [
+              57,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              58,
+              "echo",
+              "function"
+            ],
+            [
+              58,
+              "\"GLCI_ASSETS_IMAGE_TAG=$(",
+              "string"
+            ],
+            [
+              58,
+              "assets_image_tag",
+              "function"
+            ],
+            [
+              58,
+              ")\"",
+              "string"
+            ],
+            [
+              58,
+              ">",
+              "operator"
+            ],
+            [
+              58,
+              "$GLCI_ASSETS_TAG_ENV_FILE_PATH",
+              "variable"
+            ]
+          ]
+        },
+        "manual/.github/workflows/check.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "edit.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "deploy.yaml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "unicode.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "3d767a6345d90b48f049f57a683a002f218f719b801f982638abfb901c2df078",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "\"Привет 👋 ",
+              "string"
+            ],
+            [
+              3,
+              "$TAG",
+              "variable"
+            ],
+            [
+              3,
+              "\"",
+              "string"
+            ],
+            [
+              4,
+              "# конец",
+              "comment"
+            ]
+          ]
+        },
+        "broken.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "399f25195c989b6b9a05512abf6182834946293e31b2179ee069103197119fbc",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$OK",
+              "variable"
+            ]
+          ]
+        },
+        "anchor.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "cycle.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "mixed.yml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "args.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "f4eee7921a2ccc8839f2ae65a11eea5a18920300793e04e7f15356d6b2d5da53",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "compose.yml": {
+          "language": "dockercompose",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "ee354b5191739caa35f1e5da24cd3aaa136f984d926b32e69919b5381020b38e",
+          "sample": [
+            [
+              4,
+              "echo",
+              "function"
+            ],
+            [
+              4,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "azure-pipelines.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "e645a4cbf1764c435fb640542382e9ebf605d2a1e3bb0f3ab212e44522549afc",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "date",
+              "function"
+            ],
+            [
+              2,
+              "-u",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "wrong.txt": {
+          "language": "plaintext",
+          "count": null
+        },
+        "partial": {
+          "language": "yaml",
+          "count": 1,
+          "referenceTokens": 0,
+          "hash": "f5324547b5cf214b41e3c3a6954277e56a64a78dca458c057b3b116ca75bfb68",
+          "sample": [
+            [
+              2,
+              "TAG",
+              "variable"
+            ]
+          ]
+        },
+        "python": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "bash": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "rule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "exclude": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "802b576646d925cb4321fba64a5be430a2455b1302726ee45e0e6e60b105b0be",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ]
+          ]
+        },
+        "plainExcluded": {
+          "language": "plaintext",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "plainRestored": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "badRule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "ruleRecovered": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "restored": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "formatted": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "cd3bfa4c98356c8a527b371d315eaeb73abe894fe25cd5289a252bc18ccf26f8",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ],
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$NEXT",
+              "variable"
+            ]
+          ]
+        }
+      },
+      "extensions": {
+        "ms-vscode.js-debug": [
+          "1.90.0",
+          false
+        ],
+        "ms-vscode.js-debug-companion": [
+          "1.1.2",
+          false
+        ],
+        "ms-vscode.vscode-js-profile-table": [
+          "1.0.9",
+          false
+        ],
+        "esbenp.prettier-vscode": [
+          "11.0.0",
+          true
+        ],
+        "redhat.vscode-yaml": [
+          "1.15.0",
+          true
+        ],
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.1",
+          true
+        ],
+        "local.shell-qa-driver": [
+          "0.0.1",
+          false
+        ]
+      },
+      "autoActive": true,
+      "firstFullDocumentTokens": 5,
+      "formatChanged": true,
+      "formatResult": "job: { script: [echo $TAG, echo $NEXT] }\n"
+    },
+    "gha": {
+      "version": "1.151.1",
+      "node": "v24.22.3",
+      "cpu": "12th Gen Intel(R) Core(TM) i3-1215U",
+      "platform": "win32",
+      "release": "10.0.19043",
+      "cases": {
+        "first": {
+          "language": "github-actions-workflow",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "tektoncd/catalog/task/git-clone/0.9/git-clone.yaml": {
+          "language": "yaml",
+          "count": 289,
+          "referenceTokens": 0,
+          "hash": "6acada84244152d95920ec4528c4e09c8656522dc52f74953c01797c23113315",
+          "sample": [
+            [
+              173,
+              "#!/usr/bin/env sh",
+              "comment"
+            ],
+            [
+              174,
+              "set",
+              "function"
+            ],
+            [
+              174,
+              "-eu",
+              "string"
+            ],
+            [
+              176,
+              "if",
+              "keyword"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "${PARAM_VERBOSE}",
+              "variable"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "=",
+              "operator"
+            ],
+            [
+              176,
+              "\"true\"",
+              "string"
+            ],
+            [
+              176,
+              ";",
+              "operator"
+            ]
+          ]
+        },
+        "go-task/task/Taskfile.yml": {
+          "language": "yaml",
+          "count": 122,
+          "referenceTokens": 0,
+          "hash": "7e44264706defd4748e61be7707f6f6236b5d9477d592a572b07a1bdaf3a094a",
+          "sample": [
+            [
+              25,
+              "go",
+              "function"
+            ],
+            [
+              25,
+              "run",
+              "string"
+            ],
+            [
+              25,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              25,
+              "{{.CLI_ARGS}}",
+              "string"
+            ],
+            [
+              34,
+              "go",
+              "function"
+            ],
+            [
+              34,
+              "install",
+              "string"
+            ],
+            [
+              34,
+              "-v",
+              "string"
+            ],
+            [
+              34,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              52,
+              "find",
+              "function"
+            ],
+            [
+              52,
+              ".",
+              "string"
+            ]
+          ]
+        },
+        "apache/airflow/airflow-core/docs/howto/docker-compose/docker-compose.yaml": {
+          "language": "dockercompose",
+          "count": 262,
+          "referenceTokens": 0,
+          "hash": "0c54787b919312b438efa60461dcc7332c37884bfe4bb8579758b55ade069e80",
+          "sample": [
+            [
+              143,
+              "airflow",
+              "function"
+            ],
+            [
+              143,
+              "jobs",
+              "string"
+            ],
+            [
+              143,
+              "check",
+              "string"
+            ],
+            [
+              143,
+              "--job-type",
+              "string"
+            ],
+            [
+              143,
+              "SchedulerJob",
+              "string"
+            ],
+            [
+              143,
+              "--hostname",
+              "string"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              143,
+              "${HOSTNAME}",
+              "variable"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              158,
+              "airflow",
+              "function"
+            ]
+          ]
+        },
+        "actions/runner/.github/workflows/build.yml": {
+          "language": "github-actions-workflow",
+          "count": 16,
+          "referenceTokens": 0,
+          "hash": "f93a8c98ae549cec99f7d7e36ec5a2386ece7206c03a2b692e0b43b1afa50030",
+          "sample": [
+            [
+              40,
+              "npm",
+              "function"
+            ],
+            [
+              40,
+              "ci",
+              "string"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "format-check",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "lint",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ]
+          ]
+        },
+        "ansible/ansible/test/integration/targets/command_shell/tasks/main.yml": {
+          "language": "yaml",
+          "count": 38,
+          "referenceTokens": 0,
+          "hash": "1529d15ff3119dd1287f895fd635ba8655a22367e5082c5d1de79c2de43b893a",
+          "sample": [
+            [
+              92,
+              "which",
+              "function"
+            ],
+            [
+              92,
+              "bash",
+              "string"
+            ],
+            [
+              286,
+              "echo",
+              "function"
+            ],
+            [
+              286,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              297,
+              "echo",
+              "function"
+            ],
+            [
+              297,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              314,
+              "/test.sh",
+              "function"
+            ],
+            [
+              344,
+              "./test.sh",
+              "function"
+            ],
+            [
+              366,
+              "/test.sh",
+              "function"
+            ],
+            [
+              366,
+              ">",
+              "operator"
+            ]
+          ]
+        },
+        "docker/build-push-action/.github/workflows/ci.yml": {
+          "language": "github-actions-workflow",
+          "count": 439,
+          "referenceTokens": 0,
+          "hash": "501a3596e6a869360d8552e06312146f8e3e884a78fed7f278cd4f4a458594f9",
+          "sample": [
+            [
+              95,
+              "docker",
+              "function"
+            ],
+            [
+              95,
+              "buildx",
+              "string"
+            ],
+            [
+              95,
+              "imagetools",
+              "string"
+            ],
+            [
+              95,
+              "inspect",
+              "string"
+            ],
+            [
+              95,
+              "localhost:5000/name/app:1.0.0",
+              "string"
+            ],
+            [
+              95,
+              "--format",
+              "string"
+            ],
+            [
+              95,
+              "'{{json .}}'",
+              "string"
+            ],
+            [
+              99,
+              "if",
+              "keyword"
+            ],
+            [
+              99,
+              "-z",
+              "operator"
+            ],
+            [
+              99,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "apache/superset/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 96,
+          "referenceTokens": 0,
+          "hash": "ba76e5cbe4fe47c40b40c1a097d15def779460feeddf91efb5bb4f5e5a702816",
+          "sample": [
+            [
+              75,
+              "url",
+              "variable"
+            ],
+            [
+              75,
+              "=",
+              "operator"
+            ],
+            [
+              75,
+              "\"http://host.docker.internal:9000/static/assets/manifest.json\"",
+              "string"
+            ],
+            [
+              76,
+              "max_attempts",
+              "variable"
+            ],
+            [
+              76,
+              "=",
+              "operator"
+            ],
+            [
+              76,
+              "300",
+              "string"
+            ],
+            [
+              76,
+              "# ~10 minutes at 2s intervals; first build can be slow",
+              "comment"
+            ],
+            [
+              77,
+              "echo",
+              "function"
+            ],
+            [
+              77,
+              "\"Waiting for webpack dev server at ",
+              "string"
+            ],
+            [
+              77,
+              "$url",
+              "variable"
+            ]
+          ]
+        },
+        "argoproj/argo-workflows/examples/scripts-bash.yaml": {
+          "language": "yaml",
+          "count": 18,
+          "referenceTokens": 0,
+          "hash": "766b6f674c983a093e3de1139f1e54c8c1f3de051c5cfac2b4730616a40d8798",
+          "sample": [
+            [
+              31,
+              "cat",
+              "function"
+            ],
+            [
+              31,
+              "/dev/urandom",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "od",
+              "function"
+            ],
+            [
+              31,
+              "-N2",
+              "string"
+            ],
+            [
+              31,
+              "-An",
+              "string"
+            ],
+            [
+              31,
+              "-i",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "awk",
+              "function"
+            ],
+            [
+              31,
+              "-v",
+              "string"
+            ]
+          ]
+        },
+        "getsentry/self-hosted/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 59,
+          "referenceTokens": 0,
+          "hash": "e60f04a44503bcf7ee98daeb091281543ae1e32461f0907873f53e826948d9b9",
+          "sample": [
+            [
+              144,
+              "echo",
+              "function"
+            ],
+            [
+              144,
+              "stats",
+              "string"
+            ],
+            [
+              144,
+              "|",
+              "operator"
+            ],
+            [
+              144,
+              "nc",
+              "function"
+            ],
+            [
+              144,
+              "127.0.0.1",
+              "string"
+            ],
+            [
+              144,
+              "11211",
+              "string"
+            ],
+            [
+              150,
+              "valkey-cli",
+              "function"
+            ],
+            [
+              150,
+              "ping",
+              "string"
+            ],
+            [
+              150,
+              "|",
+              "operator"
+            ],
+            [
+              150,
+              "grep",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 510,
+          "referenceTokens": 0,
+          "hash": "421bdf772036c8cceb69e530aec2ae10b8c09baf92c957ee246c886146c095bc",
+          "sample": [
+            [
+              44,
+              "if",
+              "keyword"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "$ENABLE_PACKFILE_URI_CI",
+              "variable"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "=",
+              "operator"
+            ],
+            [
+              44,
+              "\"true\"",
+              "string"
+            ],
+            [
+              44,
+              ";",
+              "operator"
+            ],
+            [
+              44,
+              "then",
+              "keyword"
+            ],
+            [
+              44,
+              "git",
+              "function"
+            ],
+            [
+              44,
+              "config",
+              "string"
+            ]
+          ]
+        },
+        "kubernetes/website/content/en/examples/pods/inject/dapi-envars-pod.yaml": {
+          "language": "yaml",
+          "count": 22,
+          "referenceTokens": 0,
+          "hash": "803f1f440b6f684c61549cf6627c54eba35f57eef507c1645c0c07a64cbc5667",
+          "sample": [
+            [
+              11,
+              "while",
+              "keyword"
+            ],
+            [
+              11,
+              "true",
+              "function"
+            ],
+            [
+              11,
+              ";",
+              "operator"
+            ],
+            [
+              11,
+              "do",
+              "keyword"
+            ],
+            [
+              12,
+              "echo",
+              "function"
+            ],
+            [
+              12,
+              "-en",
+              "string"
+            ],
+            [
+              12,
+              "'\\n'",
+              "string"
+            ],
+            [
+              12,
+              ";",
+              "operator"
+            ],
+            [
+              13,
+              "printenv",
+              "function"
+            ],
+            [
+              13,
+              "MY_NODE_NAME",
+              "string"
+            ]
+          ]
+        },
+        "astral-sh/uv/.github/workflows/ci.yml": {
+          "language": "github-actions-workflow",
+          "count": 43,
+          "referenceTokens": 0,
+          "hash": "c4ee73b8d38bdcd01ee37b45dc98870043be97a76bcda3048996176c30aabab1",
+          "sample": [
+            [
+              340,
+              "# Build a yet unused version of `astral-test-pypa-gh-action`",
+              "comment"
+            ],
+            [
+              341,
+              "mkdir",
+              "function"
+            ],
+            [
+              341,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              342,
+              "cd",
+              "function"
+            ],
+            [
+              342,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              343,
+              ".",
+              "function"
+            ],
+            [
+              343,
+              "./uv",
+              "string"
+            ],
+            [
+              343,
+              "init",
+              "string"
+            ],
+            [
+              343,
+              "--package",
+              "string"
+            ],
+            [
+              343,
+              "--no-workspace",
+              "string"
+            ]
+          ]
+        },
+        "redis/redis/.github/workflows/daily.yml": {
+          "language": "github-actions-workflow",
+          "count": 2039,
+          "referenceTokens": 0,
+          "hash": "d0cd816c9fb23dcbfa060cd43232a81a4e2cb59ffa912b0b9cb9441b80031424",
+          "sample": [
+            [
+              47,
+              "echo",
+              "function"
+            ],
+            [
+              47,
+              "\"GITHUB_REPOSITORY=",
+              "string"
+            ],
+            [
+              47,
+              "\"",
+              "string"
+            ],
+            [
+              47,
+              ">>",
+              "operator"
+            ],
+            [
+              47,
+              "$GITHUB_ENV",
+              "variable"
+            ],
+            [
+              48,
+              "echo",
+              "function"
+            ],
+            [
+              48,
+              "\"GITHUB_HEAD_REF=",
+              "string"
+            ],
+            [
+              48,
+              "\"",
+              "string"
+            ],
+            [
+              48,
+              ">>",
+              "operator"
+            ],
+            [
+              48,
+              "$GITHUB_ENV",
+              "variable"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/rails.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 527,
+          "referenceTokens": 0,
+          "hash": "016114b6693e6aa1ef075e8f3b0b62e19e47ad5fd2565992dc39b6bc3d44db61",
+          "sample": [
+            [
+              26,
+              "source",
+              "function"
+            ],
+            [
+              26,
+              "scripts/gitlab_component_helpers.sh",
+              "string"
+            ],
+            [
+              27,
+              "setup_test_env",
+              "function"
+            ],
+            [
+              72,
+              "source",
+              "function"
+            ],
+            [
+              72,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              73,
+              "bundle_install_script",
+              "function"
+            ],
+            [
+              144,
+              "rspec_section",
+              "function"
+            ],
+            [
+              144,
+              "rspec_simple_job",
+              "string"
+            ],
+            [
+              144,
+              "\"-- spec/graphql/all_queries_spec.rb\"",
+              "string"
+            ],
+            [
+              153,
+              "set",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/frontend.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 339,
+          "referenceTokens": 0,
+          "hash": "c223f52cae1ef25305b1919da74d5b784bb46b90ea2b809f80c90967684091ef",
+          "sample": [
+            [
+              33,
+              "scripts/compile_assets",
+              "function"
+            ],
+            [
+              34,
+              "scripts/build_assets_image",
+              "function"
+            ],
+            [
+              57,
+              "source",
+              "function"
+            ],
+            [
+              57,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              58,
+              "echo",
+              "function"
+            ],
+            [
+              58,
+              "\"GLCI_ASSETS_IMAGE_TAG=$(",
+              "string"
+            ],
+            [
+              58,
+              "assets_image_tag",
+              "function"
+            ],
+            [
+              58,
+              ")\"",
+              "string"
+            ],
+            [
+              58,
+              ">",
+              "operator"
+            ],
+            [
+              58,
+              "$GLCI_ASSETS_TAG_ENV_FILE_PATH",
+              "variable"
+            ]
+          ]
+        },
+        "manual/.github/workflows/check.yml": {
+          "language": "github-actions-workflow",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "edit.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "deploy.yaml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "unicode.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "3d767a6345d90b48f049f57a683a002f218f719b801f982638abfb901c2df078",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "\"Привет 👋 ",
+              "string"
+            ],
+            [
+              3,
+              "$TAG",
+              "variable"
+            ],
+            [
+              3,
+              "\"",
+              "string"
+            ],
+            [
+              4,
+              "# конец",
+              "comment"
+            ]
+          ]
+        },
+        "broken.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "399f25195c989b6b9a05512abf6182834946293e31b2179ee069103197119fbc",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$OK",
+              "variable"
+            ]
+          ]
+        },
+        "anchor.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "cycle.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "mixed.yml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "args.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "f4eee7921a2ccc8839f2ae65a11eea5a18920300793e04e7f15356d6b2d5da53",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "compose.yml": {
+          "language": "dockercompose",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "ee354b5191739caa35f1e5da24cd3aaa136f984d926b32e69919b5381020b38e",
+          "sample": [
+            [
+              4,
+              "echo",
+              "function"
+            ],
+            [
+              4,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "azure-pipelines.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "e645a4cbf1764c435fb640542382e9ebf605d2a1e3bb0f3ab212e44522549afc",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "date",
+              "function"
+            ],
+            [
+              2,
+              "-u",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "wrong.txt": {
+          "language": "plaintext",
+          "count": null
+        },
+        "partial": {
+          "language": "yaml",
+          "count": 1,
+          "referenceTokens": 0,
+          "hash": "f5324547b5cf214b41e3c3a6954277e56a64a78dca458c057b3b116ca75bfb68",
+          "sample": [
+            [
+              2,
+              "TAG",
+              "variable"
+            ]
+          ]
+        },
+        "python": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "bash": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "rule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "exclude": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "802b576646d925cb4321fba64a5be430a2455b1302726ee45e0e6e60b105b0be",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ]
+          ]
+        },
+        "plainExcluded": {
+          "language": "plaintext",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "plainRestored": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "badRule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "ruleRecovered": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "restored": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        }
+      },
+      "extensions": {
+        "TypeScriptTeam.jsts-chat-features": [
+          "0.0.9",
+          true
+        ],
+        "ms-vscode.js-debug": [
+          "1.151.0",
+          false
+        ],
+        "ms-vscode.js-debug-companion": [
+          "1.1.3",
+          false
+        ],
+        "ms-vscode.vscode-js-profile-table": [
+          "1.0.11",
+          false
+        ],
+        "github.vscode-github-actions": [
+          "0.32.3",
+          true
+        ],
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.1",
+          true
+        ],
+        "local.shell-qa-driver": [
+          "0.0.1",
+          false
+        ]
+      },
+      "autoActive": true,
+      "firstFullDocumentTokens": 5
+    },
+    "next": {
+      "version": "1.152.0-insider",
+      "node": "v24.24.0",
+      "cpu": "12th Gen Intel(R) Core(TM) i3-1215U",
+      "platform": "win32",
+      "release": "10.0.19043",
+      "cases": {
+        "first": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "tektoncd/catalog/task/git-clone/0.9/git-clone.yaml": {
+          "language": "yaml",
+          "count": 289,
+          "referenceTokens": 0,
+          "hash": "6acada84244152d95920ec4528c4e09c8656522dc52f74953c01797c23113315",
+          "sample": [
+            [
+              173,
+              "#!/usr/bin/env sh",
+              "comment"
+            ],
+            [
+              174,
+              "set",
+              "function"
+            ],
+            [
+              174,
+              "-eu",
+              "string"
+            ],
+            [
+              176,
+              "if",
+              "keyword"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "${PARAM_VERBOSE}",
+              "variable"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "=",
+              "operator"
+            ],
+            [
+              176,
+              "\"true\"",
+              "string"
+            ],
+            [
+              176,
+              ";",
+              "operator"
+            ]
+          ]
+        },
+        "go-task/task/Taskfile.yml": {
+          "language": "yaml",
+          "count": 122,
+          "referenceTokens": 0,
+          "hash": "7e44264706defd4748e61be7707f6f6236b5d9477d592a572b07a1bdaf3a094a",
+          "sample": [
+            [
+              25,
+              "go",
+              "function"
+            ],
+            [
+              25,
+              "run",
+              "string"
+            ],
+            [
+              25,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              25,
+              "{{.CLI_ARGS}}",
+              "string"
+            ],
+            [
+              34,
+              "go",
+              "function"
+            ],
+            [
+              34,
+              "install",
+              "string"
+            ],
+            [
+              34,
+              "-v",
+              "string"
+            ],
+            [
+              34,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              52,
+              "find",
+              "function"
+            ],
+            [
+              52,
+              ".",
+              "string"
+            ]
+          ]
+        },
+        "apache/airflow/airflow-core/docs/howto/docker-compose/docker-compose.yaml": {
+          "language": "dockercompose",
+          "count": 262,
+          "referenceTokens": 0,
+          "hash": "0c54787b919312b438efa60461dcc7332c37884bfe4bb8579758b55ade069e80",
+          "sample": [
+            [
+              143,
+              "airflow",
+              "function"
+            ],
+            [
+              143,
+              "jobs",
+              "string"
+            ],
+            [
+              143,
+              "check",
+              "string"
+            ],
+            [
+              143,
+              "--job-type",
+              "string"
+            ],
+            [
+              143,
+              "SchedulerJob",
+              "string"
+            ],
+            [
+              143,
+              "--hostname",
+              "string"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              143,
+              "${HOSTNAME}",
+              "variable"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              158,
+              "airflow",
+              "function"
+            ]
+          ]
+        },
+        "actions/runner/.github/workflows/build.yml": {
+          "language": "yaml",
+          "count": 16,
+          "referenceTokens": 0,
+          "hash": "f93a8c98ae549cec99f7d7e36ec5a2386ece7206c03a2b692e0b43b1afa50030",
+          "sample": [
+            [
+              40,
+              "npm",
+              "function"
+            ],
+            [
+              40,
+              "ci",
+              "string"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "format-check",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "lint",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ]
+          ]
+        },
+        "ansible/ansible/test/integration/targets/command_shell/tasks/main.yml": {
+          "language": "yaml",
+          "count": 38,
+          "referenceTokens": 0,
+          "hash": "1529d15ff3119dd1287f895fd635ba8655a22367e5082c5d1de79c2de43b893a",
+          "sample": [
+            [
+              92,
+              "which",
+              "function"
+            ],
+            [
+              92,
+              "bash",
+              "string"
+            ],
+            [
+              286,
+              "echo",
+              "function"
+            ],
+            [
+              286,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              297,
+              "echo",
+              "function"
+            ],
+            [
+              297,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              314,
+              "/test.sh",
+              "function"
+            ],
+            [
+              344,
+              "./test.sh",
+              "function"
+            ],
+            [
+              366,
+              "/test.sh",
+              "function"
+            ],
+            [
+              366,
+              ">",
+              "operator"
+            ]
+          ]
+        },
+        "docker/build-push-action/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 439,
+          "referenceTokens": 0,
+          "hash": "501a3596e6a869360d8552e06312146f8e3e884a78fed7f278cd4f4a458594f9",
+          "sample": [
+            [
+              95,
+              "docker",
+              "function"
+            ],
+            [
+              95,
+              "buildx",
+              "string"
+            ],
+            [
+              95,
+              "imagetools",
+              "string"
+            ],
+            [
+              95,
+              "inspect",
+              "string"
+            ],
+            [
+              95,
+              "localhost:5000/name/app:1.0.0",
+              "string"
+            ],
+            [
+              95,
+              "--format",
+              "string"
+            ],
+            [
+              95,
+              "'{{json .}}'",
+              "string"
+            ],
+            [
+              99,
+              "if",
+              "keyword"
+            ],
+            [
+              99,
+              "-z",
+              "operator"
+            ],
+            [
+              99,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "apache/superset/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 96,
+          "referenceTokens": 0,
+          "hash": "ba76e5cbe4fe47c40b40c1a097d15def779460feeddf91efb5bb4f5e5a702816",
+          "sample": [
+            [
+              75,
+              "url",
+              "variable"
+            ],
+            [
+              75,
+              "=",
+              "operator"
+            ],
+            [
+              75,
+              "\"http://host.docker.internal:9000/static/assets/manifest.json\"",
+              "string"
+            ],
+            [
+              76,
+              "max_attempts",
+              "variable"
+            ],
+            [
+              76,
+              "=",
+              "operator"
+            ],
+            [
+              76,
+              "300",
+              "string"
+            ],
+            [
+              76,
+              "# ~10 minutes at 2s intervals; first build can be slow",
+              "comment"
+            ],
+            [
+              77,
+              "echo",
+              "function"
+            ],
+            [
+              77,
+              "\"Waiting for webpack dev server at ",
+              "string"
+            ],
+            [
+              77,
+              "$url",
+              "variable"
+            ]
+          ]
+        },
+        "argoproj/argo-workflows/examples/scripts-bash.yaml": {
+          "language": "yaml",
+          "count": 18,
+          "referenceTokens": 0,
+          "hash": "766b6f674c983a093e3de1139f1e54c8c1f3de051c5cfac2b4730616a40d8798",
+          "sample": [
+            [
+              31,
+              "cat",
+              "function"
+            ],
+            [
+              31,
+              "/dev/urandom",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "od",
+              "function"
+            ],
+            [
+              31,
+              "-N2",
+              "string"
+            ],
+            [
+              31,
+              "-An",
+              "string"
+            ],
+            [
+              31,
+              "-i",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "awk",
+              "function"
+            ],
+            [
+              31,
+              "-v",
+              "string"
+            ]
+          ]
+        },
+        "getsentry/self-hosted/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 59,
+          "referenceTokens": 0,
+          "hash": "e60f04a44503bcf7ee98daeb091281543ae1e32461f0907873f53e826948d9b9",
+          "sample": [
+            [
+              144,
+              "echo",
+              "function"
+            ],
+            [
+              144,
+              "stats",
+              "string"
+            ],
+            [
+              144,
+              "|",
+              "operator"
+            ],
+            [
+              144,
+              "nc",
+              "function"
+            ],
+            [
+              144,
+              "127.0.0.1",
+              "string"
+            ],
+            [
+              144,
+              "11211",
+              "string"
+            ],
+            [
+              150,
+              "valkey-cli",
+              "function"
+            ],
+            [
+              150,
+              "ping",
+              "string"
+            ],
+            [
+              150,
+              "|",
+              "operator"
+            ],
+            [
+              150,
+              "grep",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 510,
+          "referenceTokens": 0,
+          "hash": "421bdf772036c8cceb69e530aec2ae10b8c09baf92c957ee246c886146c095bc",
+          "sample": [
+            [
+              44,
+              "if",
+              "keyword"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "$ENABLE_PACKFILE_URI_CI",
+              "variable"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "=",
+              "operator"
+            ],
+            [
+              44,
+              "\"true\"",
+              "string"
+            ],
+            [
+              44,
+              ";",
+              "operator"
+            ],
+            [
+              44,
+              "then",
+              "keyword"
+            ],
+            [
+              44,
+              "git",
+              "function"
+            ],
+            [
+              44,
+              "config",
+              "string"
+            ]
+          ]
+        },
+        "kubernetes/website/content/en/examples/pods/inject/dapi-envars-pod.yaml": {
+          "language": "yaml",
+          "count": 22,
+          "referenceTokens": 0,
+          "hash": "803f1f440b6f684c61549cf6627c54eba35f57eef507c1645c0c07a64cbc5667",
+          "sample": [
+            [
+              11,
+              "while",
+              "keyword"
+            ],
+            [
+              11,
+              "true",
+              "function"
+            ],
+            [
+              11,
+              ";",
+              "operator"
+            ],
+            [
+              11,
+              "do",
+              "keyword"
+            ],
+            [
+              12,
+              "echo",
+              "function"
+            ],
+            [
+              12,
+              "-en",
+              "string"
+            ],
+            [
+              12,
+              "'\\n'",
+              "string"
+            ],
+            [
+              12,
+              ";",
+              "operator"
+            ],
+            [
+              13,
+              "printenv",
+              "function"
+            ],
+            [
+              13,
+              "MY_NODE_NAME",
+              "string"
+            ]
+          ]
+        },
+        "astral-sh/uv/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 43,
+          "referenceTokens": 0,
+          "hash": "c4ee73b8d38bdcd01ee37b45dc98870043be97a76bcda3048996176c30aabab1",
+          "sample": [
+            [
+              340,
+              "# Build a yet unused version of `astral-test-pypa-gh-action`",
+              "comment"
+            ],
+            [
+              341,
+              "mkdir",
+              "function"
+            ],
+            [
+              341,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              342,
+              "cd",
+              "function"
+            ],
+            [
+              342,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              343,
+              ".",
+              "function"
+            ],
+            [
+              343,
+              "./uv",
+              "string"
+            ],
+            [
+              343,
+              "init",
+              "string"
+            ],
+            [
+              343,
+              "--package",
+              "string"
+            ],
+            [
+              343,
+              "--no-workspace",
+              "string"
+            ]
+          ]
+        },
+        "redis/redis/.github/workflows/daily.yml": {
+          "language": "yaml",
+          "count": 2039,
+          "referenceTokens": 0,
+          "hash": "d0cd816c9fb23dcbfa060cd43232a81a4e2cb59ffa912b0b9cb9441b80031424",
+          "sample": [
+            [
+              47,
+              "echo",
+              "function"
+            ],
+            [
+              47,
+              "\"GITHUB_REPOSITORY=",
+              "string"
+            ],
+            [
+              47,
+              "\"",
+              "string"
+            ],
+            [
+              47,
+              ">>",
+              "operator"
+            ],
+            [
+              47,
+              "$GITHUB_ENV",
+              "variable"
+            ],
+            [
+              48,
+              "echo",
+              "function"
+            ],
+            [
+              48,
+              "\"GITHUB_HEAD_REF=",
+              "string"
+            ],
+            [
+              48,
+              "\"",
+              "string"
+            ],
+            [
+              48,
+              ">>",
+              "operator"
+            ],
+            [
+              48,
+              "$GITHUB_ENV",
+              "variable"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/rails.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 527,
+          "referenceTokens": 0,
+          "hash": "016114b6693e6aa1ef075e8f3b0b62e19e47ad5fd2565992dc39b6bc3d44db61",
+          "sample": [
+            [
+              26,
+              "source",
+              "function"
+            ],
+            [
+              26,
+              "scripts/gitlab_component_helpers.sh",
+              "string"
+            ],
+            [
+              27,
+              "setup_test_env",
+              "function"
+            ],
+            [
+              72,
+              "source",
+              "function"
+            ],
+            [
+              72,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              73,
+              "bundle_install_script",
+              "function"
+            ],
+            [
+              144,
+              "rspec_section",
+              "function"
+            ],
+            [
+              144,
+              "rspec_simple_job",
+              "string"
+            ],
+            [
+              144,
+              "\"-- spec/graphql/all_queries_spec.rb\"",
+              "string"
+            ],
+            [
+              153,
+              "set",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/frontend.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 339,
+          "referenceTokens": 0,
+          "hash": "c223f52cae1ef25305b1919da74d5b784bb46b90ea2b809f80c90967684091ef",
+          "sample": [
+            [
+              33,
+              "scripts/compile_assets",
+              "function"
+            ],
+            [
+              34,
+              "scripts/build_assets_image",
+              "function"
+            ],
+            [
+              57,
+              "source",
+              "function"
+            ],
+            [
+              57,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              58,
+              "echo",
+              "function"
+            ],
+            [
+              58,
+              "\"GLCI_ASSETS_IMAGE_TAG=$(",
+              "string"
+            ],
+            [
+              58,
+              "assets_image_tag",
+              "function"
+            ],
+            [
+              58,
+              ")\"",
+              "string"
+            ],
+            [
+              58,
+              ">",
+              "operator"
+            ],
+            [
+              58,
+              "$GLCI_ASSETS_TAG_ENV_FILE_PATH",
+              "variable"
+            ]
+          ]
+        },
+        "manual/.github/workflows/check.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "edit.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "deploy.yaml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "unicode.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "3d767a6345d90b48f049f57a683a002f218f719b801f982638abfb901c2df078",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "\"Привет 👋 ",
+              "string"
+            ],
+            [
+              3,
+              "$TAG",
+              "variable"
+            ],
+            [
+              3,
+              "\"",
+              "string"
+            ],
+            [
+              4,
+              "# конец",
+              "comment"
+            ]
+          ]
+        },
+        "broken.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "399f25195c989b6b9a05512abf6182834946293e31b2179ee069103197119fbc",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$OK",
+              "variable"
+            ]
+          ]
+        },
+        "anchor.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "cycle.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "mixed.yml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "args.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "f4eee7921a2ccc8839f2ae65a11eea5a18920300793e04e7f15356d6b2d5da53",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "compose.yml": {
+          "language": "dockercompose",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "ee354b5191739caa35f1e5da24cd3aaa136f984d926b32e69919b5381020b38e",
+          "sample": [
+            [
+              4,
+              "echo",
+              "function"
+            ],
+            [
+              4,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "azure-pipelines.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "e645a4cbf1764c435fb640542382e9ebf605d2a1e3bb0f3ab212e44522549afc",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "date",
+              "function"
+            ],
+            [
+              2,
+              "-u",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "wrong.txt": {
+          "language": "plaintext",
+          "count": null
+        },
+        "partial": {
+          "language": "yaml",
+          "count": 1,
+          "referenceTokens": 0,
+          "hash": "f5324547b5cf214b41e3c3a6954277e56a64a78dca458c057b3b116ca75bfb68",
+          "sample": [
+            [
+              2,
+              "TAG",
+              "variable"
+            ]
+          ]
+        },
+        "python": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "bash": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "rule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "exclude": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "802b576646d925cb4321fba64a5be430a2455b1302726ee45e0e6e60b105b0be",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ]
+          ]
+        },
+        "plainExcluded": {
+          "language": "plaintext",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "plainRestored": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "badRule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "ruleRecovered": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "restored": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        }
+      },
+      "extensions": {
+        "TypeScriptTeam.jsts-chat-features": [
+          "0.0.9",
+          true
+        ],
+        "ms-vscode.js-debug": [
+          "1.151.0",
+          false
+        ],
+        "ms-vscode.js-debug-companion": [
+          "1.1.3",
+          false
+        ],
+        "ms-vscode.vscode-js-profile-table": [
+          "1.0.11",
+          false
+        ],
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.1",
+          true
+        ],
+        "local.shell-qa-driver": [
+          "0.0.1",
+          false
+        ]
+      },
+      "autoActive": true,
+      "firstFullDocumentTokens": 5
+    },
+    "rh": {
+      "version": "1.152.0-insider",
+      "node": "v24.24.0",
+      "cpu": "12th Gen Intel(R) Core(TM) i3-1215U",
+      "platform": "win32",
+      "release": "10.0.19043",
+      "cases": {
+        "first": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "tektoncd/catalog/task/git-clone/0.9/git-clone.yaml": {
+          "language": "yaml",
+          "count": 289,
+          "referenceTokens": 0,
+          "hash": "6acada84244152d95920ec4528c4e09c8656522dc52f74953c01797c23113315",
+          "sample": [
+            [
+              173,
+              "#!/usr/bin/env sh",
+              "comment"
+            ],
+            [
+              174,
+              "set",
+              "function"
+            ],
+            [
+              174,
+              "-eu",
+              "string"
+            ],
+            [
+              176,
+              "if",
+              "keyword"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "${PARAM_VERBOSE}",
+              "variable"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "=",
+              "operator"
+            ],
+            [
+              176,
+              "\"true\"",
+              "string"
+            ],
+            [
+              176,
+              ";",
+              "operator"
+            ]
+          ]
+        },
+        "go-task/task/Taskfile.yml": {
+          "language": "yaml",
+          "count": 122,
+          "referenceTokens": 0,
+          "hash": "7e44264706defd4748e61be7707f6f6236b5d9477d592a572b07a1bdaf3a094a",
+          "sample": [
+            [
+              25,
+              "go",
+              "function"
+            ],
+            [
+              25,
+              "run",
+              "string"
+            ],
+            [
+              25,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              25,
+              "{{.CLI_ARGS}}",
+              "string"
+            ],
+            [
+              34,
+              "go",
+              "function"
+            ],
+            [
+              34,
+              "install",
+              "string"
+            ],
+            [
+              34,
+              "-v",
+              "string"
+            ],
+            [
+              34,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              52,
+              "find",
+              "function"
+            ],
+            [
+              52,
+              ".",
+              "string"
+            ]
+          ]
+        },
+        "apache/airflow/airflow-core/docs/howto/docker-compose/docker-compose.yaml": {
+          "language": "dockercompose",
+          "count": 262,
+          "referenceTokens": 0,
+          "hash": "0c54787b919312b438efa60461dcc7332c37884bfe4bb8579758b55ade069e80",
+          "sample": [
+            [
+              143,
+              "airflow",
+              "function"
+            ],
+            [
+              143,
+              "jobs",
+              "string"
+            ],
+            [
+              143,
+              "check",
+              "string"
+            ],
+            [
+              143,
+              "--job-type",
+              "string"
+            ],
+            [
+              143,
+              "SchedulerJob",
+              "string"
+            ],
+            [
+              143,
+              "--hostname",
+              "string"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              143,
+              "${HOSTNAME}",
+              "variable"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              158,
+              "airflow",
+              "function"
+            ]
+          ]
+        },
+        "actions/runner/.github/workflows/build.yml": {
+          "language": "yaml",
+          "count": 16,
+          "referenceTokens": 0,
+          "hash": "f93a8c98ae549cec99f7d7e36ec5a2386ece7206c03a2b692e0b43b1afa50030",
+          "sample": [
+            [
+              40,
+              "npm",
+              "function"
+            ],
+            [
+              40,
+              "ci",
+              "string"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "format-check",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "lint",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ]
+          ]
+        },
+        "ansible/ansible/test/integration/targets/command_shell/tasks/main.yml": {
+          "language": "yaml",
+          "count": 38,
+          "referenceTokens": 0,
+          "hash": "1529d15ff3119dd1287f895fd635ba8655a22367e5082c5d1de79c2de43b893a",
+          "sample": [
+            [
+              92,
+              "which",
+              "function"
+            ],
+            [
+              92,
+              "bash",
+              "string"
+            ],
+            [
+              286,
+              "echo",
+              "function"
+            ],
+            [
+              286,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              297,
+              "echo",
+              "function"
+            ],
+            [
+              297,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              314,
+              "/test.sh",
+              "function"
+            ],
+            [
+              344,
+              "./test.sh",
+              "function"
+            ],
+            [
+              366,
+              "/test.sh",
+              "function"
+            ],
+            [
+              366,
+              ">",
+              "operator"
+            ]
+          ]
+        },
+        "docker/build-push-action/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 439,
+          "referenceTokens": 0,
+          "hash": "501a3596e6a869360d8552e06312146f8e3e884a78fed7f278cd4f4a458594f9",
+          "sample": [
+            [
+              95,
+              "docker",
+              "function"
+            ],
+            [
+              95,
+              "buildx",
+              "string"
+            ],
+            [
+              95,
+              "imagetools",
+              "string"
+            ],
+            [
+              95,
+              "inspect",
+              "string"
+            ],
+            [
+              95,
+              "localhost:5000/name/app:1.0.0",
+              "string"
+            ],
+            [
+              95,
+              "--format",
+              "string"
+            ],
+            [
+              95,
+              "'{{json .}}'",
+              "string"
+            ],
+            [
+              99,
+              "if",
+              "keyword"
+            ],
+            [
+              99,
+              "-z",
+              "operator"
+            ],
+            [
+              99,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "apache/superset/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 96,
+          "referenceTokens": 0,
+          "hash": "ba76e5cbe4fe47c40b40c1a097d15def779460feeddf91efb5bb4f5e5a702816",
+          "sample": [
+            [
+              75,
+              "url",
+              "variable"
+            ],
+            [
+              75,
+              "=",
+              "operator"
+            ],
+            [
+              75,
+              "\"http://host.docker.internal:9000/static/assets/manifest.json\"",
+              "string"
+            ],
+            [
+              76,
+              "max_attempts",
+              "variable"
+            ],
+            [
+              76,
+              "=",
+              "operator"
+            ],
+            [
+              76,
+              "300",
+              "string"
+            ],
+            [
+              76,
+              "# ~10 minutes at 2s intervals; first build can be slow",
+              "comment"
+            ],
+            [
+              77,
+              "echo",
+              "function"
+            ],
+            [
+              77,
+              "\"Waiting for webpack dev server at ",
+              "string"
+            ],
+            [
+              77,
+              "$url",
+              "variable"
+            ]
+          ]
+        },
+        "argoproj/argo-workflows/examples/scripts-bash.yaml": {
+          "language": "yaml",
+          "count": 18,
+          "referenceTokens": 0,
+          "hash": "766b6f674c983a093e3de1139f1e54c8c1f3de051c5cfac2b4730616a40d8798",
+          "sample": [
+            [
+              31,
+              "cat",
+              "function"
+            ],
+            [
+              31,
+              "/dev/urandom",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "od",
+              "function"
+            ],
+            [
+              31,
+              "-N2",
+              "string"
+            ],
+            [
+              31,
+              "-An",
+              "string"
+            ],
+            [
+              31,
+              "-i",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "awk",
+              "function"
+            ],
+            [
+              31,
+              "-v",
+              "string"
+            ]
+          ]
+        },
+        "getsentry/self-hosted/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 59,
+          "referenceTokens": 0,
+          "hash": "e60f04a44503bcf7ee98daeb091281543ae1e32461f0907873f53e826948d9b9",
+          "sample": [
+            [
+              144,
+              "echo",
+              "function"
+            ],
+            [
+              144,
+              "stats",
+              "string"
+            ],
+            [
+              144,
+              "|",
+              "operator"
+            ],
+            [
+              144,
+              "nc",
+              "function"
+            ],
+            [
+              144,
+              "127.0.0.1",
+              "string"
+            ],
+            [
+              144,
+              "11211",
+              "string"
+            ],
+            [
+              150,
+              "valkey-cli",
+              "function"
+            ],
+            [
+              150,
+              "ping",
+              "string"
+            ],
+            [
+              150,
+              "|",
+              "operator"
+            ],
+            [
+              150,
+              "grep",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 510,
+          "referenceTokens": 0,
+          "hash": "421bdf772036c8cceb69e530aec2ae10b8c09baf92c957ee246c886146c095bc",
+          "sample": [
+            [
+              44,
+              "if",
+              "keyword"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "$ENABLE_PACKFILE_URI_CI",
+              "variable"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "=",
+              "operator"
+            ],
+            [
+              44,
+              "\"true\"",
+              "string"
+            ],
+            [
+              44,
+              ";",
+              "operator"
+            ],
+            [
+              44,
+              "then",
+              "keyword"
+            ],
+            [
+              44,
+              "git",
+              "function"
+            ],
+            [
+              44,
+              "config",
+              "string"
+            ]
+          ]
+        },
+        "kubernetes/website/content/en/examples/pods/inject/dapi-envars-pod.yaml": {
+          "language": "yaml",
+          "count": 22,
+          "referenceTokens": 0,
+          "hash": "803f1f440b6f684c61549cf6627c54eba35f57eef507c1645c0c07a64cbc5667",
+          "sample": [
+            [
+              11,
+              "while",
+              "keyword"
+            ],
+            [
+              11,
+              "true",
+              "function"
+            ],
+            [
+              11,
+              ";",
+              "operator"
+            ],
+            [
+              11,
+              "do",
+              "keyword"
+            ],
+            [
+              12,
+              "echo",
+              "function"
+            ],
+            [
+              12,
+              "-en",
+              "string"
+            ],
+            [
+              12,
+              "'\\n'",
+              "string"
+            ],
+            [
+              12,
+              ";",
+              "operator"
+            ],
+            [
+              13,
+              "printenv",
+              "function"
+            ],
+            [
+              13,
+              "MY_NODE_NAME",
+              "string"
+            ]
+          ]
+        },
+        "astral-sh/uv/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 43,
+          "referenceTokens": 0,
+          "hash": "c4ee73b8d38bdcd01ee37b45dc98870043be97a76bcda3048996176c30aabab1",
+          "sample": [
+            [
+              340,
+              "# Build a yet unused version of `astral-test-pypa-gh-action`",
+              "comment"
+            ],
+            [
+              341,
+              "mkdir",
+              "function"
+            ],
+            [
+              341,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              342,
+              "cd",
+              "function"
+            ],
+            [
+              342,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              343,
+              ".",
+              "function"
+            ],
+            [
+              343,
+              "./uv",
+              "string"
+            ],
+            [
+              343,
+              "init",
+              "string"
+            ],
+            [
+              343,
+              "--package",
+              "string"
+            ],
+            [
+              343,
+              "--no-workspace",
+              "string"
+            ]
+          ]
+        },
+        "redis/redis/.github/workflows/daily.yml": {
+          "language": "yaml",
+          "count": 2039,
+          "referenceTokens": 0,
+          "hash": "d0cd816c9fb23dcbfa060cd43232a81a4e2cb59ffa912b0b9cb9441b80031424",
+          "sample": [
+            [
+              47,
+              "echo",
+              "function"
+            ],
+            [
+              47,
+              "\"GITHUB_REPOSITORY=",
+              "string"
+            ],
+            [
+              47,
+              "\"",
+              "string"
+            ],
+            [
+              47,
+              ">>",
+              "operator"
+            ],
+            [
+              47,
+              "$GITHUB_ENV",
+              "variable"
+            ],
+            [
+              48,
+              "echo",
+              "function"
+            ],
+            [
+              48,
+              "\"GITHUB_HEAD_REF=",
+              "string"
+            ],
+            [
+              48,
+              "\"",
+              "string"
+            ],
+            [
+              48,
+              ">>",
+              "operator"
+            ],
+            [
+              48,
+              "$GITHUB_ENV",
+              "variable"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/rails.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 527,
+          "referenceTokens": 0,
+          "hash": "016114b6693e6aa1ef075e8f3b0b62e19e47ad5fd2565992dc39b6bc3d44db61",
+          "sample": [
+            [
+              26,
+              "source",
+              "function"
+            ],
+            [
+              26,
+              "scripts/gitlab_component_helpers.sh",
+              "string"
+            ],
+            [
+              27,
+              "setup_test_env",
+              "function"
+            ],
+            [
+              72,
+              "source",
+              "function"
+            ],
+            [
+              72,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              73,
+              "bundle_install_script",
+              "function"
+            ],
+            [
+              144,
+              "rspec_section",
+              "function"
+            ],
+            [
+              144,
+              "rspec_simple_job",
+              "string"
+            ],
+            [
+              144,
+              "\"-- spec/graphql/all_queries_spec.rb\"",
+              "string"
+            ],
+            [
+              153,
+              "set",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/frontend.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 339,
+          "referenceTokens": 0,
+          "hash": "c223f52cae1ef25305b1919da74d5b784bb46b90ea2b809f80c90967684091ef",
+          "sample": [
+            [
+              33,
+              "scripts/compile_assets",
+              "function"
+            ],
+            [
+              34,
+              "scripts/build_assets_image",
+              "function"
+            ],
+            [
+              57,
+              "source",
+              "function"
+            ],
+            [
+              57,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              58,
+              "echo",
+              "function"
+            ],
+            [
+              58,
+              "\"GLCI_ASSETS_IMAGE_TAG=$(",
+              "string"
+            ],
+            [
+              58,
+              "assets_image_tag",
+              "function"
+            ],
+            [
+              58,
+              ")\"",
+              "string"
+            ],
+            [
+              58,
+              ">",
+              "operator"
+            ],
+            [
+              58,
+              "$GLCI_ASSETS_TAG_ENV_FILE_PATH",
+              "variable"
+            ]
+          ]
+        },
+        "manual/.github/workflows/check.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "edit.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "deploy.yaml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "unicode.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "3d767a6345d90b48f049f57a683a002f218f719b801f982638abfb901c2df078",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "\"Привет 👋 ",
+              "string"
+            ],
+            [
+              3,
+              "$TAG",
+              "variable"
+            ],
+            [
+              3,
+              "\"",
+              "string"
+            ],
+            [
+              4,
+              "# конец",
+              "comment"
+            ]
+          ]
+        },
+        "broken.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "399f25195c989b6b9a05512abf6182834946293e31b2179ee069103197119fbc",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$OK",
+              "variable"
+            ]
+          ]
+        },
+        "anchor.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "cycle.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "mixed.yml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "args.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "f4eee7921a2ccc8839f2ae65a11eea5a18920300793e04e7f15356d6b2d5da53",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "compose.yml": {
+          "language": "dockercompose",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "ee354b5191739caa35f1e5da24cd3aaa136f984d926b32e69919b5381020b38e",
+          "sample": [
+            [
+              4,
+              "echo",
+              "function"
+            ],
+            [
+              4,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "azure-pipelines.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "e645a4cbf1764c435fb640542382e9ebf605d2a1e3bb0f3ab212e44522549afc",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "date",
+              "function"
+            ],
+            [
+              2,
+              "-u",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "wrong.txt": {
+          "language": "plaintext",
+          "count": null
+        },
+        "partial": {
+          "language": "yaml",
+          "count": 1,
+          "referenceTokens": 0,
+          "hash": "f5324547b5cf214b41e3c3a6954277e56a64a78dca458c057b3b116ca75bfb68",
+          "sample": [
+            [
+              2,
+              "TAG",
+              "variable"
+            ]
+          ]
+        },
+        "python": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "bash": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "rule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "exclude": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "802b576646d925cb4321fba64a5be430a2455b1302726ee45e0e6e60b105b0be",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ]
+          ]
+        },
+        "plainExcluded": {
+          "language": "plaintext",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "plainRestored": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "badRule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "ruleRecovered": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "restored": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "formatted": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "cd3bfa4c98356c8a527b371d315eaeb73abe894fe25cd5289a252bc18ccf26f8",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ],
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$NEXT",
+              "variable"
+            ]
+          ]
+        }
+      },
+      "extensions": {
+        "TypeScriptTeam.jsts-chat-features": [
+          "0.0.9",
+          true
+        ],
+        "ms-vscode.js-debug": [
+          "1.151.0",
+          false
+        ],
+        "ms-vscode.js-debug-companion": [
+          "1.1.3",
+          false
+        ],
+        "ms-vscode.vscode-js-profile-table": [
+          "1.0.11",
+          false
+        ],
+        "esbenp.prettier-vscode": [
+          "12.4.0",
+          true
+        ],
+        "redhat.vscode-yaml": [
+          "2.0.0",
+          true
+        ],
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.1",
+          true
+        ],
+        "local.shell-qa-driver": [
+          "0.0.1",
+          false
+        ]
+      },
+      "autoActive": true,
+      "firstFullDocumentTokens": 5,
+      "formatChanged": true,
+      "formatResult": "job: { script: [echo $TAG, echo $NEXT] }\n"
+    },
+    "stable": {
+      "version": "1.151.1",
+      "node": "v24.22.3",
+      "cpu": "12th Gen Intel(R) Core(TM) i3-1215U",
+      "platform": "win32",
+      "release": "10.0.19043",
+      "cases": {
+        "first": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "tektoncd/catalog/task/git-clone/0.9/git-clone.yaml": {
+          "language": "yaml",
+          "count": 289,
+          "referenceTokens": 0,
+          "hash": "6acada84244152d95920ec4528c4e09c8656522dc52f74953c01797c23113315",
+          "sample": [
+            [
+              173,
+              "#!/usr/bin/env sh",
+              "comment"
+            ],
+            [
+              174,
+              "set",
+              "function"
+            ],
+            [
+              174,
+              "-eu",
+              "string"
+            ],
+            [
+              176,
+              "if",
+              "keyword"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "${PARAM_VERBOSE}",
+              "variable"
+            ],
+            [
+              176,
+              "\"",
+              "string"
+            ],
+            [
+              176,
+              "=",
+              "operator"
+            ],
+            [
+              176,
+              "\"true\"",
+              "string"
+            ],
+            [
+              176,
+              ";",
+              "operator"
+            ]
+          ]
+        },
+        "go-task/task/Taskfile.yml": {
+          "language": "yaml",
+          "count": 122,
+          "referenceTokens": 0,
+          "hash": "7e44264706defd4748e61be7707f6f6236b5d9477d592a572b07a1bdaf3a094a",
+          "sample": [
+            [
+              25,
+              "go",
+              "function"
+            ],
+            [
+              25,
+              "run",
+              "string"
+            ],
+            [
+              25,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              25,
+              "{{.CLI_ARGS}}",
+              "string"
+            ],
+            [
+              34,
+              "go",
+              "function"
+            ],
+            [
+              34,
+              "install",
+              "string"
+            ],
+            [
+              34,
+              "-v",
+              "string"
+            ],
+            [
+              34,
+              "./cmd/task",
+              "string"
+            ],
+            [
+              52,
+              "find",
+              "function"
+            ],
+            [
+              52,
+              ".",
+              "string"
+            ]
+          ]
+        },
+        "apache/airflow/airflow-core/docs/howto/docker-compose/docker-compose.yaml": {
+          "language": "dockercompose",
+          "count": 262,
+          "referenceTokens": 0,
+          "hash": "0c54787b919312b438efa60461dcc7332c37884bfe4bb8579758b55ade069e80",
+          "sample": [
+            [
+              143,
+              "airflow",
+              "function"
+            ],
+            [
+              143,
+              "jobs",
+              "string"
+            ],
+            [
+              143,
+              "check",
+              "string"
+            ],
+            [
+              143,
+              "--job-type",
+              "string"
+            ],
+            [
+              143,
+              "SchedulerJob",
+              "string"
+            ],
+            [
+              143,
+              "--hostname",
+              "string"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              143,
+              "${HOSTNAME}",
+              "variable"
+            ],
+            [
+              143,
+              "\"",
+              "string"
+            ],
+            [
+              158,
+              "airflow",
+              "function"
+            ]
+          ]
+        },
+        "actions/runner/.github/workflows/build.yml": {
+          "language": "yaml",
+          "count": 16,
+          "referenceTokens": 0,
+          "hash": "f93a8c98ae549cec99f7d7e36ec5a2386ece7206c03a2b692e0b43b1afa50030",
+          "sample": [
+            [
+              40,
+              "npm",
+              "function"
+            ],
+            [
+              40,
+              "ci",
+              "string"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "format-check",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ],
+            [
+              42,
+              "npm",
+              "function"
+            ],
+            [
+              42,
+              "run",
+              "string"
+            ],
+            [
+              42,
+              "lint",
+              "string"
+            ],
+            [
+              42,
+              "&&",
+              "operator"
+            ]
+          ]
+        },
+        "ansible/ansible/test/integration/targets/command_shell/tasks/main.yml": {
+          "language": "yaml",
+          "count": 38,
+          "referenceTokens": 0,
+          "hash": "1529d15ff3119dd1287f895fd635ba8655a22367e5082c5d1de79c2de43b893a",
+          "sample": [
+            [
+              92,
+              "which",
+              "function"
+            ],
+            [
+              92,
+              "bash",
+              "string"
+            ],
+            [
+              286,
+              "echo",
+              "function"
+            ],
+            [
+              286,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              297,
+              "echo",
+              "function"
+            ],
+            [
+              297,
+              "\"\\$TEST\"",
+              "string"
+            ],
+            [
+              314,
+              "/test.sh",
+              "function"
+            ],
+            [
+              344,
+              "./test.sh",
+              "function"
+            ],
+            [
+              366,
+              "/test.sh",
+              "function"
+            ],
+            [
+              366,
+              ">",
+              "operator"
+            ]
+          ]
+        },
+        "docker/build-push-action/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 439,
+          "referenceTokens": 0,
+          "hash": "501a3596e6a869360d8552e06312146f8e3e884a78fed7f278cd4f4a458594f9",
+          "sample": [
+            [
+              95,
+              "docker",
+              "function"
+            ],
+            [
+              95,
+              "buildx",
+              "string"
+            ],
+            [
+              95,
+              "imagetools",
+              "string"
+            ],
+            [
+              95,
+              "inspect",
+              "string"
+            ],
+            [
+              95,
+              "localhost:5000/name/app:1.0.0",
+              "string"
+            ],
+            [
+              95,
+              "--format",
+              "string"
+            ],
+            [
+              95,
+              "'{{json .}}'",
+              "string"
+            ],
+            [
+              99,
+              "if",
+              "keyword"
+            ],
+            [
+              99,
+              "-z",
+              "operator"
+            ],
+            [
+              99,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "apache/superset/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 96,
+          "referenceTokens": 0,
+          "hash": "ba76e5cbe4fe47c40b40c1a097d15def779460feeddf91efb5bb4f5e5a702816",
+          "sample": [
+            [
+              75,
+              "url",
+              "variable"
+            ],
+            [
+              75,
+              "=",
+              "operator"
+            ],
+            [
+              75,
+              "\"http://host.docker.internal:9000/static/assets/manifest.json\"",
+              "string"
+            ],
+            [
+              76,
+              "max_attempts",
+              "variable"
+            ],
+            [
+              76,
+              "=",
+              "operator"
+            ],
+            [
+              76,
+              "300",
+              "string"
+            ],
+            [
+              76,
+              "# ~10 minutes at 2s intervals; first build can be slow",
+              "comment"
+            ],
+            [
+              77,
+              "echo",
+              "function"
+            ],
+            [
+              77,
+              "\"Waiting for webpack dev server at ",
+              "string"
+            ],
+            [
+              77,
+              "$url",
+              "variable"
+            ]
+          ]
+        },
+        "argoproj/argo-workflows/examples/scripts-bash.yaml": {
+          "language": "yaml",
+          "count": 18,
+          "referenceTokens": 0,
+          "hash": "766b6f674c983a093e3de1139f1e54c8c1f3de051c5cfac2b4730616a40d8798",
+          "sample": [
+            [
+              31,
+              "cat",
+              "function"
+            ],
+            [
+              31,
+              "/dev/urandom",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "od",
+              "function"
+            ],
+            [
+              31,
+              "-N2",
+              "string"
+            ],
+            [
+              31,
+              "-An",
+              "string"
+            ],
+            [
+              31,
+              "-i",
+              "string"
+            ],
+            [
+              31,
+              "|",
+              "operator"
+            ],
+            [
+              31,
+              "awk",
+              "function"
+            ],
+            [
+              31,
+              "-v",
+              "string"
+            ]
+          ]
+        },
+        "getsentry/self-hosted/docker-compose.yml": {
+          "language": "dockercompose",
+          "count": 59,
+          "referenceTokens": 0,
+          "hash": "e60f04a44503bcf7ee98daeb091281543ae1e32461f0907873f53e826948d9b9",
+          "sample": [
+            [
+              144,
+              "echo",
+              "function"
+            ],
+            [
+              144,
+              "stats",
+              "string"
+            ],
+            [
+              144,
+              "|",
+              "operator"
+            ],
+            [
+              144,
+              "nc",
+              "function"
+            ],
+            [
+              144,
+              "127.0.0.1",
+              "string"
+            ],
+            [
+              144,
+              "11211",
+              "string"
+            ],
+            [
+              150,
+              "valkey-cli",
+              "function"
+            ],
+            [
+              150,
+              "ping",
+              "string"
+            ],
+            [
+              150,
+              "|",
+              "operator"
+            ],
+            [
+              150,
+              "grep",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 510,
+          "referenceTokens": 0,
+          "hash": "421bdf772036c8cceb69e530aec2ae10b8c09baf92c957ee246c886146c095bc",
+          "sample": [
+            [
+              44,
+              "if",
+              "keyword"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "$ENABLE_PACKFILE_URI_CI",
+              "variable"
+            ],
+            [
+              44,
+              "\"",
+              "string"
+            ],
+            [
+              44,
+              "=",
+              "operator"
+            ],
+            [
+              44,
+              "\"true\"",
+              "string"
+            ],
+            [
+              44,
+              ";",
+              "operator"
+            ],
+            [
+              44,
+              "then",
+              "keyword"
+            ],
+            [
+              44,
+              "git",
+              "function"
+            ],
+            [
+              44,
+              "config",
+              "string"
+            ]
+          ]
+        },
+        "kubernetes/website/content/en/examples/pods/inject/dapi-envars-pod.yaml": {
+          "language": "yaml",
+          "count": 22,
+          "referenceTokens": 0,
+          "hash": "803f1f440b6f684c61549cf6627c54eba35f57eef507c1645c0c07a64cbc5667",
+          "sample": [
+            [
+              11,
+              "while",
+              "keyword"
+            ],
+            [
+              11,
+              "true",
+              "function"
+            ],
+            [
+              11,
+              ";",
+              "operator"
+            ],
+            [
+              11,
+              "do",
+              "keyword"
+            ],
+            [
+              12,
+              "echo",
+              "function"
+            ],
+            [
+              12,
+              "-en",
+              "string"
+            ],
+            [
+              12,
+              "'\\n'",
+              "string"
+            ],
+            [
+              12,
+              ";",
+              "operator"
+            ],
+            [
+              13,
+              "printenv",
+              "function"
+            ],
+            [
+              13,
+              "MY_NODE_NAME",
+              "string"
+            ]
+          ]
+        },
+        "astral-sh/uv/.github/workflows/ci.yml": {
+          "language": "yaml",
+          "count": 43,
+          "referenceTokens": 0,
+          "hash": "c4ee73b8d38bdcd01ee37b45dc98870043be97a76bcda3048996176c30aabab1",
+          "sample": [
+            [
+              340,
+              "# Build a yet unused version of `astral-test-pypa-gh-action`",
+              "comment"
+            ],
+            [
+              341,
+              "mkdir",
+              "function"
+            ],
+            [
+              341,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              342,
+              "cd",
+              "function"
+            ],
+            [
+              342,
+              "astral-test-pypa-gh-action",
+              "string"
+            ],
+            [
+              343,
+              ".",
+              "function"
+            ],
+            [
+              343,
+              "./uv",
+              "string"
+            ],
+            [
+              343,
+              "init",
+              "string"
+            ],
+            [
+              343,
+              "--package",
+              "string"
+            ],
+            [
+              343,
+              "--no-workspace",
+              "string"
+            ]
+          ]
+        },
+        "redis/redis/.github/workflows/daily.yml": {
+          "language": "yaml",
+          "count": 2039,
+          "referenceTokens": 0,
+          "hash": "d0cd816c9fb23dcbfa060cd43232a81a4e2cb59ffa912b0b9cb9441b80031424",
+          "sample": [
+            [
+              47,
+              "echo",
+              "function"
+            ],
+            [
+              47,
+              "\"GITHUB_REPOSITORY=",
+              "string"
+            ],
+            [
+              47,
+              "\"",
+              "string"
+            ],
+            [
+              47,
+              ">>",
+              "operator"
+            ],
+            [
+              47,
+              "$GITHUB_ENV",
+              "variable"
+            ],
+            [
+              48,
+              "echo",
+              "function"
+            ],
+            [
+              48,
+              "\"GITHUB_HEAD_REF=",
+              "string"
+            ],
+            [
+              48,
+              "\"",
+              "string"
+            ],
+            [
+              48,
+              ">>",
+              "operator"
+            ],
+            [
+              48,
+              "$GITHUB_ENV",
+              "variable"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/rails.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 527,
+          "referenceTokens": 0,
+          "hash": "016114b6693e6aa1ef075e8f3b0b62e19e47ad5fd2565992dc39b6bc3d44db61",
+          "sample": [
+            [
+              26,
+              "source",
+              "function"
+            ],
+            [
+              26,
+              "scripts/gitlab_component_helpers.sh",
+              "string"
+            ],
+            [
+              27,
+              "setup_test_env",
+              "function"
+            ],
+            [
+              72,
+              "source",
+              "function"
+            ],
+            [
+              72,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              73,
+              "bundle_install_script",
+              "function"
+            ],
+            [
+              144,
+              "rspec_section",
+              "function"
+            ],
+            [
+              144,
+              "rspec_simple_job",
+              "string"
+            ],
+            [
+              144,
+              "\"-- spec/graphql/all_queries_spec.rb\"",
+              "string"
+            ],
+            [
+              153,
+              "set",
+              "function"
+            ]
+          ]
+        },
+        "gitlabhq/gitlabhq/.gitlab/ci/frontend.gitlab-ci.yml": {
+          "language": "yaml",
+          "count": 339,
+          "referenceTokens": 0,
+          "hash": "c223f52cae1ef25305b1919da74d5b784bb46b90ea2b809f80c90967684091ef",
+          "sample": [
+            [
+              33,
+              "scripts/compile_assets",
+              "function"
+            ],
+            [
+              34,
+              "scripts/build_assets_image",
+              "function"
+            ],
+            [
+              57,
+              "source",
+              "function"
+            ],
+            [
+              57,
+              "scripts/utils.sh",
+              "string"
+            ],
+            [
+              58,
+              "echo",
+              "function"
+            ],
+            [
+              58,
+              "\"GLCI_ASSETS_IMAGE_TAG=$(",
+              "string"
+            ],
+            [
+              58,
+              "assets_image_tag",
+              "function"
+            ],
+            [
+              58,
+              ")\"",
+              "string"
+            ],
+            [
+              58,
+              ">",
+              "operator"
+            ],
+            [
+              58,
+              "$GLCI_ASSETS_TAG_ENV_FILE_PATH",
+              "variable"
+            ]
+          ]
+        },
+        "manual/.github/workflows/check.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "a5e9af931b8153c877ca41ec3bdab6dd9d0a8c6b8e7bd8033750d3eeb8c65b71",
+          "sample": [
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ],
+            [
+              5,
+              " 👋 ",
+              "string"
+            ],
+            [
+              5,
+              "$TAG",
+              "variable"
+            ],
+            [
+              5,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "edit.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "deploy.yaml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "unicode.yml": {
+          "language": "yaml",
+          "count": 5,
+          "referenceTokens": 0,
+          "hash": "3d767a6345d90b48f049f57a683a002f218f719b801f982638abfb901c2df078",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "\"Привет 👋 ",
+              "string"
+            ],
+            [
+              3,
+              "$TAG",
+              "variable"
+            ],
+            [
+              3,
+              "\"",
+              "string"
+            ],
+            [
+              4,
+              "# конец",
+              "comment"
+            ]
+          ]
+        },
+        "broken.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "399f25195c989b6b9a05512abf6182834946293e31b2179ee069103197119fbc",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$OK",
+              "variable"
+            ]
+          ]
+        },
+        "anchor.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "cycle.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "b7fe38afc122846914891bbec66889176cca825130df2d225809b3fc8f9dad76",
+          "sample": [
+            [
+              1,
+              "echo",
+              "function"
+            ],
+            [
+              1,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "mixed.yml": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "args.yml": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "f4eee7921a2ccc8839f2ae65a11eea5a18920300793e04e7f15356d6b2d5da53",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "compose.yml": {
+          "language": "dockercompose",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "ee354b5191739caa35f1e5da24cd3aaa136f984d926b32e69919b5381020b38e",
+          "sample": [
+            [
+              4,
+              "echo",
+              "function"
+            ],
+            [
+              4,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "azure-pipelines.yml": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "e645a4cbf1764c435fb640542382e9ebf605d2a1e3bb0f3ab212e44522549afc",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "date",
+              "function"
+            ],
+            [
+              2,
+              "-u",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ]
+          ]
+        },
+        "wrong.txt": {
+          "language": "plaintext",
+          "count": null
+        },
+        "partial": {
+          "language": "yaml",
+          "count": 1,
+          "referenceTokens": 0,
+          "hash": "f5324547b5cf214b41e3c3a6954277e56a64a78dca458c057b3b116ca75bfb68",
+          "sample": [
+            [
+              2,
+              "TAG",
+              "variable"
+            ]
+          ]
+        },
+        "python": {
+          "language": "yaml",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "bash": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "rule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "exclude": {
+          "language": "yaml",
+          "count": 2,
+          "referenceTokens": 0,
+          "hash": "802b576646d925cb4321fba64a5be430a2455b1302726ee45e0e6e60b105b0be",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ]
+          ]
+        },
+        "plainExcluded": {
+          "language": "plaintext",
+          "count": 0,
+          "referenceTokens": 0,
+          "hash": "e9d10fff239249b54490d71989ff9e4dff897a8274ff4a06dfba15ceb2a25fdf",
+          "sample": []
+        },
+        "plainRestored": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "badRule": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        },
+        "ruleRecovered": {
+          "language": "plaintext",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "2108b52d5ee3727ce09107f244c18767325346fb0e547bdabc9b9065ded78c64",
+          "sample": [
+            [
+              3,
+              "echo",
+              "function"
+            ],
+            [
+              3,
+              "$API",
+              "variable"
+            ],
+            [
+              5,
+              "echo",
+              "function"
+            ],
+            [
+              5,
+              "$WORKER",
+              "variable"
+            ]
+          ]
+        },
+        "restored": {
+          "language": "yaml",
+          "count": 4,
+          "referenceTokens": 0,
+          "hash": "af5eb0bc0279fcd099975c313d7a2c9621cbe71175fdee32ad099dc692045907",
+          "sample": [
+            [
+              2,
+              "echo",
+              "function"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ],
+            [
+              2,
+              "$TAG",
+              "variable"
+            ],
+            [
+              2,
+              "\"",
+              "string"
+            ]
+          ]
+        }
+      },
+      "extensions": {
+        "TypeScriptTeam.jsts-chat-features": [
+          "0.0.9",
+          true
+        ],
+        "ms-vscode.js-debug": [
+          "1.151.0",
+          false
+        ],
+        "ms-vscode.js-debug-companion": [
+          "1.1.3",
+          false
+        ],
+        "ms-vscode.vscode-js-profile-table": [
+          "1.0.11",
+          false
+        ],
+        "undefined_publisher.shell-in-yaml": [
+          "0.1.1",
+          true
+        ],
+        "local.shell-qa-driver": [
+          "0.0.1",
+          false
+        ]
+      },
+      "autoActive": true,
+      "firstFullDocumentTokens": 5
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// Запуск в отдельном Extension Development Host, см. release-checks.md.
+// Run in a separate Extension Development Host. See release-checks.md.
 const vscode = require('vscode');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -21,7 +21,7 @@ exports.run = async () => {
   for (const size of [1000, 10000]) {
     const file = path.join(dir, 'ci.yml');
     const text = sample(size);
-    // Для селектора расширения нужен URI с окончанием .yml.
+    // The extension selector requires a URI ending in .yml.
     const uri = vscode.Uri.file(file.replace('ci.yml', size + '.yml'));
     fs.writeFileSync(uri.fsPath, text);
     const target = await vscode.workspace.openTextDocument(uri);
@@ -31,7 +31,7 @@ exports.run = async () => {
       const range = new vscode.Range(line, 0, line + 50, 0);
       const start = performance.now();
       const tokens = await vscode.commands.executeCommand('vscode.provideDocumentRangeSemanticTokens', target.uri, range);
-      if (!tokens?.data.length) throw Error('Нет токенов');
+      if (!tokens?.data.length) throw Error('undefined
       return +(performance.now() - start).toFixed(2);
     }
     series.first = await request(0);
@@ -40,7 +40,7 @@ exports.run = async () => {
         if (mode === 'edit') {
           const edit = new vscode.WorkspaceEdit();
           edit.replace(target.uri, target.lineAt(4).range, '    echo $[[ inputs.tag ]] $TAG' + i);
-          if (!await vscode.workspace.applyEdit(edit)) throw Error('Ошибка изменения');
+          if (!await vscode.workspace.applyEdit(edit)) throw Error('undefined
         }
         const ms = await request(i);
         if (i >= 5) series[mode].push(ms);
