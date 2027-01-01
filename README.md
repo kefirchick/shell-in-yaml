@@ -1,6 +1,6 @@
 # Shell in YAML
 
-If your Bash scripts look like plain text in YAML, install **Shell in YAML** to get automatic Bash and sh syntax highlighting in VS Code across 15 formats with no setup.
+VS Code highlights YAML and Bash out of the box, but it typically treats Bash scripts embedded in YAML as plain strings. **Shell in YAML** automatically highlights Bash and sh syntax inside YAML files across 15 formats. No setup required.
 
 ![GitLab CI in VS Code with shell highlighting for the if condition, echo, deploy.sh and the CI_COMMIT_TAG variable inside script](https://raw.githubusercontent.com/kefirchick/shell-in-yaml/main/docs/examples/deploy.png)
 

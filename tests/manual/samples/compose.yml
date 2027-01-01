@@ -1,0 +1,19 @@
+x-shell: &entry [/bin/bash, -ec]
+services:
+  web:
+    image: bash
+    entrypoint: *entry
+    command:
+      - |
+        for i in {1..5}; do
+          echo "$APP $${HOSTNAME} $$i"
+          [[ -f /tmp/ready ]] && break
+        done
+      - 'echo "$$PLAIN"'
+    healthcheck:
+      test: [CMD-SHELL, 'test -s "$$DIR/status" && echo "$$OK"']
+  other:
+    image: bash
+    command: echo "$$PLAIN"
+    healthcheck:
+      test: [CMD, echo, "$$PLAIN"]

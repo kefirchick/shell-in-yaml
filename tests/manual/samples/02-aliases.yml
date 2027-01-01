@@ -1,0 +1,23 @@
+body: &body 'printf "%s\n" "$SHARED"'
+argv: &argv [-ec, *body, 'echo "$PLAIN"']
+worker: {command: [bash], args: *argv}
+other: {command: [python], args: *argv}
+repeated: {command: [sh], args: *argv}
+---
+body: &body 'echo "$PLAIN"'
+other: {command: [python], args: [-c, *body]}
+---
+.defaults:
+  before_script: &setup
+    - |
+      set -eu
+      echo "$[[ inputs.target ]] $CI_JOB_ID"
+build:
+  before_script: *setup
+  script:
+    - !reference [.defaults, before_script]
+    - |
+      for f in *.tar.gz; do
+        [[ -f "$f" ]] && sha256sum "$f"
+      done
+  after_script: [echo "$DONE"]

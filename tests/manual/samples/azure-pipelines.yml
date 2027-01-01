@@ -1,0 +1,10 @@
+steps:
+  - bash: |
+      stamp="$(date -u)"
+      echo "$(Build.SourceBranch) $(date) $stamp"
+  - task: Bash@3
+    inputs:
+      targetType: inline
+      script: |
+        for x in "$@"; do printf '%q\n' "$x"; done
+  - powershell: echo "$PLAIN"

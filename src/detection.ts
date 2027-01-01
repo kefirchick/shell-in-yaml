@@ -76,7 +76,6 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
   const selected = new Map<ParsedNode, Script>();
   const parents = new Map<ParsedNode, ParsedNode[]>();
   const paths = new Map<ParsedNode, string[]>();
-  const pairedLists = new Set<ParsedNode>();
   const references = new Set<ParsedNode>();
   const exclusions = options.excluded?.map(pattern => pattern.split('.'));
   const blocked = (path: string[]) => exclusions?.some(parts => parts.length <= path.length &&
@@ -103,17 +102,6 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
     parents.set(node, nodes);
     if (nodes.some(item => !isAlias(item) && item.tag === '!reference')) references.add(node);
     if (isMap(node)) {
-      const command = resolve(field(node, 'command'));
-      const args = resolve(field(node, 'args'));
-      if (isSeq(command) && isSeq(args)) {
-        pairedLists.add(command);
-        pairedLists.add(args);
-      }
-      const pair = composePair(node, path);
-      if (pair) {
-        pairedLists.add(pair.command);
-        if (isSeq(pair.entrypoint)) pairedLists.add(pair.entrypoint);
-      }
       for (const { key, value } of node.items) {
         if (isScalar(key)) index(value, [...path, String(key.value)], nodes);
       }
@@ -122,37 +110,69 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
     }
   }
 
-  const active = new Set<ParsedNode>();
+  index(document.contents, []);
+
   const expanded = new Map<ParsedNode, Set<string>>();
-  function select(node: Node, use: string[], explicit = false, template?: Template) {
-    if (!node || references.has(node) || active.has(node) || blocked(use) || blocked(paths.get(node) ?? [])) return;
-    if (isAlias(node) || isSeq(node)) {
-      // Repeated list aliases may have different filters for child paths.
-      // Otherwise a single traversal suffices even for nested anchors.
-      const filters = exclusions?.filter(parts => parts.length > use.length &&
-        use.every((part, i) => parts[i] === '*' || parts[i] === part));
-      const key = JSON.stringify([explicit, template, compose && use[0] === 'services',
-        filters?.map(parts => parts.slice(use.length))]);
-      const seen = expanded.get(node) ?? new Set<string>();
-      if (seen.has(key)) return;
-      seen.add(key);
-      expanded.set(node, seen);
-      active.add(node);
-      if (isAlias(node)) select(resolve(node), use, explicit, template);
-      else node.items.forEach((item, i) => select(item, [...use, String(i)], explicit, template));
-      active.delete(node);
-    } else if (isScalar(node) && typeof node.value === 'string' && (explicit || shebang(node.value) !== false)) {
-      const templates = selected.get(node)?.templates ?? new Set<Template>();
-      if (template) templates.add(template);
-      if (compose && use[0] === 'services') templates.add('compose');
-      selected.set(node, { node, start: 0, end: node.value.length, templates });
+  function remaining(path: string[]) {
+    return exclusions?.filter(parts => parts.length > path.length &&
+      path.every((part, i) => parts[i] === '*' || parts[i] === part))
+      .map(parts => parts.slice(path.length)) ?? [];
+  }
+
+  function merge(script: Script, use: string[], template?: Template) {
+    const previous = selected.get(script.node);
+    const result = previous && previous.start <= script.start && previous.end >= script.end ? previous : script;
+    if (previous) result.templates = previous.templates;
+    if (template) result.templates.add(template);
+    if (compose && use[0] === 'services') result.templates.add('compose');
+    selected.set(script.node, result);
+  }
+
+  function select(root: Node, use: string[], explicit = false, template?: Template) {
+    if (!root || blocked(use)) return;
+    const service = compose && use[0] === 'services';
+    const active = new Set<ParsedNode>();
+    type Frame = { node: Node; filters: string[][] } | { node: ParsedNode; exit: string };
+    const stack: Frame[] = [{ node: root, filters: remaining(use) }];
+    while (stack.length) {
+      const frame = stack.pop()!;
+      if ('exit' in frame) {
+        active.delete(frame.node);
+        expanded.get(frame.node)!.add(frame.exit);
+        continue;
+      }
+      const { node, filters } = frame;
+      if (!node || active.has(node) || references.has(node) || blocked(paths.get(node) ?? [])) continue;
+      if (isScalar(node) && typeof node.value === 'string' && (explicit || shebang(node.value) !== false)) {
+        merge({ node, start: 0, end: node.value.length, templates: new Set() }, use, template);
+      } else if (isAlias(node)) {
+        const target = resolve(node);
+        if (target) {
+          const local = remaining(paths.get(target) ?? []);
+          stack.push({ node: target, filters: local.length ? filters.concat(local) : filters });
+        }
+      } else if (isSeq(node)) {
+        const key = JSON.stringify([explicit, template, service, filters]);
+        const seen = expanded.get(node) ?? new Set<string>();
+        if (seen.has(key)) continue;
+        expanded.set(node, seen);
+        active.add(node);
+        stack.push({ node, exit: key });
+        for (let i = node.items.length - 1; i >= 0; i--) {
+          const matching = filters.filter(parts => parts[0] === '*' || parts[0] === String(i));
+          if (!matching.some(parts => parts.length === 1)) {
+            stack.push({ node: node.items[i], filters: matching.map(parts => parts.slice(1)) });
+          }
+        }
+      }
     }
   }
 
   function argument(command: YAMLSeq.Parsed | Scalar.Parsed, path: string[], args?: YAMLSeq.Parsed,
     env = false, fields = ['command', 'args']) {
     const items = isSeq(command) ? command.items : [command];
-    const at = (i: number) => resolve(i < items.length ? items[i] : args?.items[i - items.length]);
+    const raw = (i: number) => i < items.length ? items[i] : args?.items[i - items.length];
+    const at = (i: number) => resolve(raw(i));
     let offset = 0;
     if (env) {
       const executable = at(0);
@@ -169,19 +189,31 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
     const index = offset + 2;
     const inArgs = index >= items.length;
     const use = args || env ? [...path, fields[inArgs ? 1 : 0]] : path;
-    if (isScalar(resolve(at(index)))) select(at(index), [...use, String(inArgs ? index - items.length : index)]);
+    if (isScalar(at(index))) select(raw(index), [...use, String(inArgs ? index - items.length : index)]);
     return true;
   }
 
-  function inline(node: Node) {
-    if (!isScalar(node) || references.has(node) || selected.has(node) || blocked(paths.get(node) ?? [])) return;
+  function inline(node: Node, use: string[]) {
+    if (!isScalar(node) || references.has(node) || blocked(paths.get(node) ?? []) || blocked(use)) return;
     const script = inlineScript(node);
-    if (!script) return;
-    if (compose && paths.get(node)?.[0] === 'services') script.templates.add('compose');
-    selected.set(node, script);
+    if (script) merge(script, use);
   }
 
-  index(document.contents, []);
+  function standalone(list: YAMLSeq.Parsed, use: string[]) {
+    if (references.has(list) || blocked(use) || blocked(paths.get(list) ?? [])) return;
+    if (!argument(list, use)) {
+      list.items.forEach((item, i) => inline(item, [...use, String(i)]));
+    }
+  }
+
+  // A shared definition is a fallback only when no invocation field uses it.
+  const used = new Set<ParsedNode>();
+  function listUse(list: Node, use: string[], paired: boolean) {
+    if (!isSeq(list)) return;
+    used.add(list);
+    if (!paired) standalone(list, use);
+  }
+
   const listItems = new Set<ParsedNode>();
   for (const [node, path] of paths) {
     if (references.has(node)) continue;
@@ -198,12 +230,14 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
       if (pair) argument(pair.entrypoint, path, pair.command, false, ['entrypoint', 'command']);
       const command = resolve(field(node, 'command'));
       const args = resolve(field(node, 'args'));
-      if (isSeq(command)) {
-        const list = isSeq(args) ? args : undefined;
-        if (list) argument(command, path, list);
-        if (formatAt(fileName, [...path, 'command'], [...parents.get(node)!, command], resolve) === 'pod' &&
-          argument(command, path, list, true)) pairedLists.add(command);
-      }
+      const split = isSeq(command) && isSeq(args);
+      if (split) argument(command, path, args);
+      const env = isSeq(command) &&
+        formatAt(fileName, [...path, 'command'], [...parents.get(node)!, command], resolve) === 'pod' &&
+        argument(command, path, isSeq(args) ? args : undefined, true);
+      listUse(command, [...path, 'command'], split || !!pair || env);
+      listUse(args, [...path, 'args'], split);
+      listUse(resolve(field(node, 'entrypoint')), [...path, 'entrypoint'], !!pair);
       const shell = resolve(field(node, 'shell'));
       const file = resolve(field(node, 'path'));
       const run = field(node, 'run'), content = field(node, 'content');
@@ -212,8 +246,10 @@ export function scripts(document: Document.Parsed, rules: Rule[] = [], options: 
         isScalar(resolve(content))) select(content, [...path, 'content']);
     } else if (isSeq(node)) {
       for (const item of node.items) if (item) listItems.add(item);
-      if (!pairedLists.has(node) && !argument(node, path)) node.items.forEach(inline);
-    } else if (!listItems.has(node)) inline(node);
+    } else if (!listItems.has(node)) inline(node, path);
+  }
+  for (const [node, path] of paths) {
+    if (isSeq(node) && !used.has(node)) standalone(node, path);
   }
   return [...selected.values()];
 }

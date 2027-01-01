@@ -20,4 +20,4 @@
 
 ## Impact
 
-Этап 2.3 следует за [совместимостью поставщиков](../archive/2026-12-30-preserve-existing-semantic-highlighting/design.md). Меняются схема в `package.json`, чтение настроек в `src/extension.ts`, учёт путей в `src/detection.ts` и тесты. Новых зависимостей нет.
+Этап 2.3 следует за [совместимостью поставщиков](../2026-12-30-preserve-existing-semantic-highlighting/design.md). Меняются схема в `package.json`, чтение настроек в `src/extension.ts`, учёт путей в `src/detection.ts` и тесты. Новых зависимостей нет.

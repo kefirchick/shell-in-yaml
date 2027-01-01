@@ -1,0 +1,22 @@
+name: Matrix
+on: workflow_dispatch
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "$PLAIN"
+      - shell: bash -eo pipefail {0}
+        run: |
+          ref="${{ github.ref }}"
+          if [[ "$ref" == refs/tags/* ]]; then
+            printf '%s\n' "${ref##*/}" | tr -d '\r'
+          fi
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$HOME"
+      - shell: pwsh
+        run: echo "$PLAIN"

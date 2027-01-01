@@ -1,0 +1,42 @@
+# Compare the same variable inside and outside a script.
+label: 'echo "$PLAIN"'
+data:
+  audit.sh: |2-
+    #!/usr/bin/env bash
+    set -euo pipefail
+    trap 'echo "line $LINENO" >&2' ERR
+    declare -A counts=()
+    while IFS=: read -r name value; do
+      [[ $value =~ ^[0-9]+$ ]] || continue
+      counts[$name]=$(( $value + 1 ))
+    done < <(printf '%s\n' 'one:42' 'two:0')
+    cat <<'LITERAL'
+    $NOT_EXPANDED # "quotes" : [a, b]
+    LITERAL
+    for k in "${!counts[@]}"; do
+      printf '%s=%d\n' "$k" "${counts[$k]}"
+    done
+  audit.txt: 'echo "$PLAIN"'
+fold:
+  shell: bash
+  run: >-
+    if [[ -n "$FIRST" ]];
+    then printf '%s\n' "$SECOND";
+    else echo "$THIRD"; fi
+quoted:
+  command: [bash, -lc, 'printf ''%s\n'' "$INSIDE"', 'echo "$PLAIN"']
+escaped:
+  start.sh: "echo \"🧪 Привет $FIRST\"\n\
+    printf '%s\\n' \"\u0416 $SECOND\"\n\
+    echo $LAST" # YAML
+file:
+  path: /tmp/report.sh
+  content: |+
+    case "$MODE" in
+      dev|test) echo "$HOST" ;;
+      *) echo "unknown" ;;
+    esac
+
+plain: |
+  #!/usr/bin/python3
+  print("$PLAIN")

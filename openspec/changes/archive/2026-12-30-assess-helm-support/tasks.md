@@ -2,7 +2,7 @@
 
 ## 1. Корпус
 
-- [x] 1.1 Подготовить в `docs/helm-assessment.md` примеры `values.yaml`, `templates/*.yaml` с `.Values`, `if`, `range`, `include | nindent`, обрезкой пробелов и незакрытым выражением. У каждого указать ожидаемые участки или причину отказа.
+- [x] 1.1 Подготовить в `openspec/archive/helm-assessment.md` примеры `values.yaml`, `templates/*.yaml` с `.Values`, `if`, `range`, `include | nindent`, обрезкой пробелов и незакрытым выражением. У каждого указать ожидаемые участки или причину отказа.
 - [x] 1.2 Добавить контрольный ConfigMap со `start.sh` и аналогичный Jinja2. Сверить вручную смещения с исходными строками, включая CRLF.
 
 ## 2. Сравнение

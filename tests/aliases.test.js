@@ -3,6 +3,20 @@ const assert = require('node:assert/strict');
 const { visit, isAlias } = require('yaml');
 const { parseYaml, aliasResolver } = require('../out/yaml');
 const { scripts } = require('../out/detection');
+const { chain } = require('./alias-chain');
+
+for (const depth of [1500, 3000]) {
+  test(`Цепочка из ${depth} ссылок выбирает одну команду в начале`, () => {
+    const text = chain(depth);
+    assert.deepEqual(scripts(parseYaml(text)[0]).map(s => s.node.range[0]), [text.indexOf('echo')]);
+  });
+}
+
+test('Разветвления, цикл и границы документов сохраняют независимые команды', () => {
+  const text = chain(35, true) + '\n---\nscript: &s [*s, echo $OK, *x0]\njob: {script: echo $NEXT}';
+  assert.deepEqual(parseYaml(text).flatMap(doc => scripts(doc)).map(s => s.node.value),
+    ['echo $TAG', 'echo $OK', 'echo $NEXT']);
+});
 
 test('Индекс разрешает алиасы как yaml, включая ключи, переопределения и циклы', () => {
   for (const text of [

@@ -92,19 +92,43 @@ export function sourceMap(node: Scalar.Parsed) {
     ? token.offset + token.props.map(part => CST.stringify(part)).join('').length
     : token.offset + Number(quoted);
   const spans: Span[] = [];
+  const lineBreak = /\r?\n[ \t]*/y;
   let pos = 0;
   for (let i = 0; i < raw.length;) {
-    if (double && raw[i] === '\\' && /[\r\n]/.test(raw[i + 1])) i++;
-    if (raw[i] === '\r' || raw[i] === '\n' || (block && i === 0 && raw[i] === ' ')) {
+    let length = 1;
+    let width = 1;
+    if (double && raw[i] === '\\') {
+      lineBreak.lastIndex = i + 1;
+      if (lineBreak.test(raw)) {
+        i = lineBreak.lastIndex;
+        continue;
+      }
+    }
+    if (double && /[ \t\r\n]/.test(raw[i])) {
+      let end = i;
+      while (raw[end] === ' ' || raw[end] === '\t') end++;
+      lineBreak.lastIndex = end;
+      let breaks = 0;
+      while (lineBreak.test(raw)) {
+        breaks++;
+        end = lineBreak.lastIndex;
+      }
+      // A single break folds to a space. Each blank line contributes one LF.
+      if (breaks) {
+        const fold = breaks === 1 ? ' ' : '\n'.repeat(breaks - 1);
+        if (!value.startsWith(fold, pos)) return [];
+        pos += fold.length;
+        i = end;
+        continue;
+      }
+      if (end === i || !value.startsWith(raw.slice(i, end), pos)) return [];
+      length = width = end - i;
+    } else if (raw[i] === '\r' || raw[i] === '\n' || (block && i === 0 && raw[i] === ' ')) {
       // The parser has folded line breaks. Inserted spaces have no source position.
       while (/[ \t\r\n]/.test(raw[i])) i++;
       while (/[ \t\n]/.test(value[pos])) pos++;
       continue;
-    }
-
-    let length = 1;
-    let width = 1;
-    if (single && raw[i] === "'" && raw[i + 1] === "'") {
+    } else if (single && raw[i] === "'" && raw[i + 1] === "'") {
       length = 2;
     } else if (double && raw[i] === '\\') {
       const code = raw[i + 1];
@@ -120,17 +144,17 @@ export function sourceMap(node: Scalar.Parsed) {
 
     const source = base + i;
     const last = spans.at(-1);
-    if (length === 1 && last && last.end === pos && last.source + last.length === source
+    if (length === width && last && last.end === pos && last.source + last.length === source
       && last.length === last.end - last.start) {
-      last.end++;
-      last.length++;
+      last.end += width;
+      last.length += length;
     } else {
       spans.push({ start: pos, end: pos + width, source, length });
     }
     i += length;
     pos += width;
   }
-  return spans;
+  return double && pos !== value.length ? [] : spans;
 }
 
 export function* projectTokens(node: Scalar.Parsed, tokens: ShellToken[], offset = 0) {

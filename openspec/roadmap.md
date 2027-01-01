@@ -35,20 +35,20 @@ Shell in YAML автоматически подсвечивает встроен
 | [5.2](changes/archive/2026-12-30-detect-task-and-container-scripts/proposal.md) | Taskfile, cloud-init, Argo Workflows и Tekton | Завершён |
 | [5.3](changes/archive/2026-12-30-assess-helm-support/proposal.md) | Исследование Helm и критерии допуска отдельных сценариев | Завершён |
 | [6.1](changes/archive/2026-12-30-verify-editor-resilience/proposal.md) | Производительность, незавершённый YAML, темы, совместимость и ложные срабатывания | Завершён |
-| [6.2](changes/prepare-marketplace-package/proposal.md) | Руководство по поддерживаемым сценариям и проверка пакета VSIX перед публикацией в Marketplace | Проверен |
+| [6.2](changes/archive/2027-01-01-prepare-marketplace-package/proposal.md) | Руководство по поддерживаемым сценариям и проверка пакета VSIX перед публикацией в Marketplace | Проверен |
 | [Дополнение к 6.1–6.2](changes/archive/2027-01-01-fix-release-qa-findings/proposal.md) | Исправления 0.1.1 по итогам приёмки. Настройки папок, доступность грамматики, Restricted Mode, задержка на алиасах, GitLab, GitHub Actions, Argo и Compose | Завершён |
 
 ## Как продолжить работу
 
 Для 0.1.1 на Windows проверены шесть профилей и 15 файлов в каждом. Пороги
-p95 соблюдены. При [выдаче доверия папке](../docs/qa/trust-transition.json)
+p95 соблюдены. При [выдаче доверия папке](release-checks.md)
 токены не дублировались. Linux и удалённый Extension Host не проверены.
 Следующий шаг — проверить prepare-marketplace-package перед архивированием.
 Статус «Проверен» означает, что изменение остаётся открытым до архивирования.
 
 - [Руководство и примеры](../docs/guide.md)
-- [Результаты исследования Helm](../docs/helm-assessment.md)
-- [Протокол испытаний и ограничения выпуска](../docs/release-checks.md)
+- [Результаты исследования Helm](archive/helm-assessment.md)
+- [Протокол испытаний и ограничения выпуска](release-checks.md)
 
 До публикации в Marketplace проверить ссылки на GitHub
 и повторить приёмку пакета IliaKustov.shell-in-yaml.

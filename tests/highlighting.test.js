@@ -52,6 +52,35 @@ test('Внешние кавычки YAML и экранирование не см
   checkTokens(String.raw`script: "echo \"$TAG\""`, quotedEcho('$TAG', '\\"'));
 });
 
+for (const [name, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
+  for (const escape of ['\\t', '\\x20', '\\u0020']) {
+    test(name + ' перед ' + escape + ' сохраняет позиции команды и переменной', () => {
+      checkTokens('script: "echo one' + eol + '    ' + escape + '$TAG"', [
+        ['function', 'echo'], ['string', 'one'], ['variable', '$TAG']
+      ]);
+    });
+  }
+
+  test(name + ' после 👋 и обратной косой черты сохраняет позиции UTF-16', () => {
+    checkTokens('script: "echo 👋\\' + eol + '    \\t$TAG"', [
+      ['function', 'echo'], ['string', '👋'], ['variable', '$TAG']
+    ]);
+  });
+
+  test(name + ' с пустой строкой сохраняет оба $TAG и соседнее поле', () => {
+    checkTokens([
+      'script: "echo 👋 $TAG  ',
+      '    ',
+      '    \\x20echo $TAG"',
+      'after_script: echo $NEXT'
+    ].join(eol), [
+      ['function', 'echo'], ['string', '👋'], ['variable', '$TAG'],
+      ['function', 'echo'], ['variable', '$TAG'],
+      ['function', 'echo'], ['variable', '$NEXT']
+    ]);
+  });
+}
+
 test('Многострочный docker run сохраняет обе позиции порта и границу следующей команды', () => {
   checkTokens(`script:
   - docker run -d
@@ -280,6 +309,37 @@ test('Позиции и границы — Tekton', () => {
 
 const { highlight } = require('../out/highlighting');
 
+test('Отмена между порциями скриптов и строк сохраняет состояние многострочной строки', async () => {
+  const { highlightAsync } = require('../out/highlighting');
+  const block = "script: |-\n  echo '\n" + '  echo $TAG\n'.repeat(150) + "  end'";
+  const many = Array.from({ length: 150 }, (_, i) => 'job' + i + ': {script: echo}').join('\n');
+  for (const text of [block, many]) {
+    let calls = 0, stopped = false;
+    const controlled = { tokenizeLine(line, state) {
+      if (++calls === 1) setImmediate(() => { stopped = true; });
+      return grammar.tokenizeLine(line, state);
+    } };
+    assert.equal(await highlightAsync(controlled, text, [], {}, () => stopped), undefined);
+    assert(calls > 0 && calls < 150);
+    const complete = await highlightAsync(grammar, text, [], {}, () => false);
+    assert.deepEqual(complete, highlight(grammar, text, [], {}));
+    if (text === block) assert.equal(complete.filter(t => t.type === 'variable').length, 0);
+  }
+});
+
+test('Пересекающиеся окна сохраняют контекст shell и ссылку за границей окна', () => {
+  const { selectRange } = require('../out/highlighting');
+  const text = 'base: &cmd echo $BASE\nshell: bash\nrun: |\n  echo $TAG\n  echo $NEXT\njob: {script: *cmd}';
+  const full = highlight(grammar, text, [], {}).map(Object.freeze);
+  assert.equal(full.length, 6);
+  const tag = text.indexOf('$TAG');
+  for (const [from, to] of [[0, tag + 1], [tag - 4, tag + 3], [tag + 1, text.length], [tag, tag]]) {
+    const expected = highlight(grammar, text, [], {}).map(({ type, start, end }) =>
+      ({ type, start: Math.max(start, from), end: Math.min(end, to) })).filter(t => t.start < t.end);
+    assert.deepEqual(selectRange(full, from, to), expected);
+  }
+});
+
 test('Ошибки YAML ограничены повреждённым значением', () => {
   const prefix = 'a: {script: echo $A}\n';
   const broken = 'b: {script: "echo $B';
@@ -292,14 +352,11 @@ test('Ошибки YAML ограничены повреждённым значе
   assert.deepEqual(pieces("script: 'echo $A"), []);
 });
 
-test('Диапазон внутри переменной, отмена и версия текста', () => {
-  const { rangeTokens } = require('../out/highlighting');
+test('Диапазон внутри переменной учитывает shell выше окна', () => {
+  const { selectRange } = require('../out/highlighting');
   const text = 'shell: bash\nrun: echo $TAG';
-  const read = (s, cancelled = () => false) => rangeTokens(grammar, s, [], {}, text.length - 3, text.length, cancelled);
+  const read = s => selectRange(highlight(grammar, s, [], {}), text.length - 3, text.length);
   assert.deepEqual(read(text), [{ start: text.length - 3, end: text.length, type: 'variable' }]);
-  assert.deepEqual(read(text, () => true), []);
-  let version = 0;
-  assert.deepEqual(read(text, () => version++ > 0), []);
   assert.deepEqual(read(text.replace('bash', 'fish')), []);
 });
 

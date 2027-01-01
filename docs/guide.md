@@ -61,6 +61,16 @@ job:
 
 The script is highlighted at the anchor definition. Anchor names, aliases, block indicators and indentation keep their YAML styling. Repeated aliases in the same document do not duplicate tokens.
 
+Each object determines how it uses a shared list.
+
+```yaml
+shared: &list [sh, -c, echo $TAG]
+a: {command: *list}
+b: {command: [python], args: *list}
+```
+
+Only `a` runs a shell. Removing `a` leaves the Python arguments with YAML styling.
+
 ### CI and deployment rules
 
 - **GitLab CI** recognizes `before_script`, `script` and `after_script` in jobs, hidden templates and `default`, regardless of file name. A `!reference` tag, its contents and aliases to it keep their YAML styling. The extension does not resolve references to other configuration sections.
@@ -76,6 +86,15 @@ The script is highlighted at the anchor definition. Anchor names, aliases, block
 Health checks support a string or a `CMD-SHELL` pair. Regular container commands need an explicit shell invocation.
 
 Within one service, you can combine `entrypoint: /bin/bash` with `command: [-c, 'echo $$TAG']`. The entrypoint can also be a list such as `[sh, -ec]`. Local aliases work. Only the script argument gets shell highlighting. Later arguments keep their YAML styling. This split form requires a list for `command` and does not follow a merged `entrypoint`.
+
+In `compose.yml`, both services below share one highlighted command. Shell highlighting starts at the second dollar in `$$TAG`. Compose handles `$APP`, so it keeps its YAML styling.
+
+```yaml
+x-shared: &list [sh, -c, echo $$TAG $APP]
+services:
+  web: {command: *list}
+  api: {command: *list}
+```
 
 ### Argo Workflows
 
@@ -128,6 +147,16 @@ In YAML mode, only the API command gets shell highlighting. Replace `worker` wit
 - Exclusions override built-in and custom rules for the entire matching subtree. Excluding an alias leaves other uses of the anchor intact. Excluding the definition affects all uses.
 - In multi-root workspaces, settings follow the folder containing the file. Outside a workspace folder, you can still exclude paths and language IDs.
 - Rule arrays for `files` and `paths` each need at least one nonblank string. Invalid entries such as `{}` are skipped. A setting of the wrong list type acts as an empty list. Valid rules and built-in detection continue to work.
+
+Exclusions also apply to intermediate aliases. List indices start at zero.
+
+```yaml
+body: &cmd echo $TAG
+shared: &list [-c, *cmd]
+job: {command: [sh], args: *list}
+```
+
+Any one of `job.args.1`, `shared`, `shared.1` or `body` in an exclusion's `paths` hides this command. If you add `other: {script: *cmd}`, excluding `shared` still allows highlighting through `other`. Excluding `body` hides the command for both jobs.
 
 ## Troubleshooting
 

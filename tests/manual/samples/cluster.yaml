@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: demo}
+spec:
+  containers:
+    - name: check
+      image: bash
+      command: [/usr/bin/env, bash]
+      args:
+        - -ec
+        - |
+          mapfile -t lines < <(printf '%s\n' a b)
+          printf '%s\n' "${lines[@]}" "$1"
+        - worker
+        - 'echo "$PLAIN"'
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+spec:
+  templates:
+    - name: report
+      script:
+        image: bash
+        command: [bash]
+        source: |
+          until [[ -e "$READY" ]]; do sleep 1; done
+          echo "$READY"
+    - name: other
+      script: {image: python, command: [python], source: 'print("$PLAIN")'}
+---
+apiVersion: tekton.dev/v1
+kind: Pipeline
+spec:
+  tasks:
+    - name: report
+      taskSpec:
+        steps:
+          - image: bash
+            script: |
+              set -eu
+              for x in a b; do echo "$x"; done
+          - image: python
+            script: |
+              #!/usr/bin/python3
+              print("$PLAIN")

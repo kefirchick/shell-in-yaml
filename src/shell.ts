@@ -35,11 +35,14 @@ export interface ShellToken {
   type: NonNullable<ReturnType<typeof category>>;
 }
 
-function rawTokens(grammar: IGrammar, script: string) {
+function* rawTokens(grammar: IGrammar, script: string) {
   const tokens: ShellToken[] = [];
   let state = INITIAL;
   let offset = 0;
+  let lines = 0;
   for (const line of script.split('\n')) {
+    if (lines && lines % 64 === 0) yield;
+    lines++;
     const result = grammar.tokenizeLine(line, state);
     state = result.ruleStack;
     for (const token of result.tokens) {
@@ -57,9 +60,19 @@ function rawTokens(grammar: IGrammar, script: string) {
   return tokens;
 }
 
+export function finish<T>(steps: Generator<void, T>) {
+  let step = steps.next();
+  while (!step.done) step = steps.next();
+  return step.value;
+}
+
 export function tokenize(grammar: IGrammar, script: string, templates?: Set<Template>) {
+  return finish(tokenizeSteps(grammar, script, templates));
+}
+
+export function* tokenizeSteps(grammar: IGrammar, script: string, templates?: Set<Template>) {
   const spans = templates && intervals(script, templates);
-  if (!spans?.length) return rawTokens(grammar, script);
+  if (!spans?.length) return yield* rawTokens(grammar, script);
   // Spaces preserve UTF-16 offsets without introducing a command before a Jinja block.
   const chars = script.split('');
   for (const { start, end } of spans) {
@@ -67,7 +80,8 @@ export function tokenize(grammar: IGrammar, script: string, templates?: Set<Temp
   }
   const result: ShellToken[] = [];
   let first = 0;
-  for (const token of rawTokens(grammar, chars.join(''))) {
+  const tokens = yield* rawTokens(grammar, chars.join(''));
+  for (const token of tokens) {
     let start = token.start;
     while (first < spans.length && spans[first].end <= start) first++;
     for (let i = first; i < spans.length && spans[i].start < token.end; i++) {

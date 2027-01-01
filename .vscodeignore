@@ -5,6 +5,7 @@ openspec/**
 src/**
 tests/**
 docs/**
+qa-results/**
 AGENTS.md
 tsconfig.json
 package-lock.json

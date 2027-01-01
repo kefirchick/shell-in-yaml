@@ -1,0 +1,12 @@
+- hosts: all
+  tasks:
+    - ansible.builtin.shell:
+        executable: /bin/bash
+        cmd: |
+          {% if enabled %}
+          for f in "{{ root | default('/tmp') }}"/*.txt; do
+            [[ -s "$f" ]] && echo "$f" # {{ inventory_hostname }}
+          done
+          {% endif %}
+    - shell: echo "$PLAIN"
+      args: {executable: /usr/bin/python3}
